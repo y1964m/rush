@@ -1,59 +1,4 @@
-<!doctype html><html lang="ko"><head>
-<script data-vp-compat-shim="1">(function(){
-  try {
-    var mem = Object.create(null);
-    ['localStorage', 'sessionStorage'].forEach(function(sName) {
-      try {
-        var st = window[sName];
-        st.setItem('__vp_t__', '1');
-        st.removeItem('__vp_t__');
-      } catch (_) {
-        var fb = {
-          getItem: function(k) {
-            var fk = sName + ':' + k;
-            return Object.prototype.hasOwnProperty.call(mem, fk) ? mem[fk] : null;
-          },
-          setItem: function(k, v) { mem[sName + ':' + k] = String(v); },
-          removeItem: function(k) { delete mem[sName + ':' + k]; },
-          clear: function() {
-            Object.keys(mem).forEach(function(fk) {
-              if (fk.indexOf(sName + ':') === 0) delete mem[fk];
-            });
-          }
-        };
-        try { Object.defineProperty(window, sName, { value: fb, configurable: true }); } catch (_) {}
-      }
-    });
-  } catch (_) {}
-
-  try {
-    var origReplace = history.replaceState ? history.replaceState.bind(history) : null;
-    var origPush = history.pushState ? history.pushState.bind(history) : null;
-    var safeHistory = function(fn, stateObj, title, url) {
-      var restricted =
-        location.protocol === 'about:' ||
-        location.protocol === 'blob:' ||
-        location.origin === 'null' ||
-        location.href.indexOf('about:srcdoc') === 0;
-      if (restricted && url !== undefined && url !== null) {
-        var str = String(url);
-        var hIdx = str.indexOf('#');
-        if (hIdx !== -1) {
-          try { location.hash = str.slice(hIdx); } catch (_) {}
-        }
-        try { if (fn) fn(stateObj, title); } catch (_) {}
-        return;
-      }
-      try {
-        if (fn) fn(stateObj, title, url);
-      } catch (_) {
-        try { if (fn) fn(stateObj, title); } catch (__) {}
-      }
-    };
-    history.replaceState = function(s, t, u) { safeHistory(origReplace, s, t, u); };
-    history.pushState = function(s, t, u) { safeHistory(origPush, s, t, u); };
-  } catch (_) {}
-})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e4f6f1"><title>숲속 운동회 4.5.1 · 범프 러시</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e4f6f1"><title>숲속 운동회 4.5.1 · 범프 러시</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#38354d;--lav:#7662ce;--paper:#fffeff;--fog:#f6f5fb;--t:#716f89}
 html,body{margin:0;background:#ecebf7;color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Malgun Gothic",sans-serif;overscroll-behavior:none}
 button{cursor:pointer;background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0;font:inherit;font-weight:800;color:inherit;touch-action:manipulation;transition:transform .16s;user-select:none}
@@ -1630,6 +1575,7 @@ function runPanel(){
  const title=won?names[g.win]+' 우승!':c?names[c[0]]+' · '+short(c[1]):g.log.length?'다시 섞기':'준비, 출발!'
  const msg=won?g.title:waiting?g.alert:g.title&&!g.tricks.length?g.title:g.msg
  return `<section class="console">
+ ${net.notice?`<div class="errBar">${net.notice}</div>`:''}
  <div class="liveText ${waiting?'closeRace':''}" aria-live="polite">${icon('bolt',17)}<b>${title}</b><span>${msg}</span></div>
  ${strip()}
  ${won?btn('settle','모두의 점수 보기','cta'):`<div class="controls">${btn('pause',icon(paused?'play':'pause',15)+(paused?'계속':'일시정지'),'soft')}${btn('speed',icon('double',15)+speed+'배속','soft')}${btn(paused?'step':'skip',paused?'한 장 보기':'결과 보기','soft')}</div>`}
@@ -1965,7 +1911,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')window.gameBack()})
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){
   clearTimeout(clock);waiting=false
-  if(g?.stage==='run')paused=true
+  if(!net.active&&g?.stage==='run')paused=true
   save()
  }else render()
 })
@@ -2067,7 +2013,7 @@ function hostSync(noticeSeat=-1,noticeMsg=''){
 async function openRoom(role,rawCode){
  const code=(rawCode||makeCode()).trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)
  if(code.length<3){net.err='방 코드를 3자리 이상 입력해 주세요.';render();return}
- const nick=(net.nick||'').trim().slice(0,8)||(role==='host'?'방장':'러너')
+ const nick=(net.nick||'').replace(/[<>&"']/g,'').trim().slice(0,8)||(role==='host'?'방장':'러너')
  net.nick=nick;try{localStorage.setItem('fr_nick',nick)}catch{}
  leaveRoom(true);net.loading=true;net.err='';render()
  try{
@@ -2123,7 +2069,7 @@ async function openRoom(role,rawCode){
     }
     if(g){safeSend(net.tx.lobby,{err:'이미 경기가 진행 중인 방이에요.'},pid);return}
     if(net.members.length>=8){safeSend(net.tx.lobby,{err:'방 정원(8명)이 가득 찼어요.'},pid);return}
-    let base=(data.name||'러너').trim().slice(0,8)||'러너',nm=base,n=2
+    let base=(data.name||'러너').replace(/[<>&"']/g,'').trim().slice(0,8)||'러너',nm=base,n=2
     while(net.members.some(x=>x.name===nm))nm=base.slice(0,7)+(n++)
     net.members.push({cid:data.cid,peerId:pid,name:nm,seat:net.members.length,online:true})
     if(count<net.members.length)count=net.members.length
@@ -2194,12 +2140,13 @@ async function openRoom(role,rawCode){
    if(net.role!=='guest'||!g||data?.r!==g.r)return
    if(data.speed)speed=data.speed
    paused=!!data.paused
-   if(g.stage==='shuffle')g.stage='run'
+   if(g.stage==='shuffle'&&(data.drawn?.length||data.waiting))g.stage='run'
    if(data.waiting){
     waiting=true;g.alert=data.alert||g.alert
     try{navigator.vibrate?.([45,110,50,350,45,110,50])}catch{}
     render();return
    }
+   waiting=false
    const list=data.drawn||[]
    g.applied=g.applied||0
    while(g.applied<list.length-(data.skip?0:1)&&g.stage==='run'){
@@ -2408,7 +2355,7 @@ pre=function(){
  <div class="public">${publicRows(g.public,lanes,true)}</div>
  <div class="row"><h2>${icon('lock',18)}내 카드 <em>${p.hand.length}장</em></h2><i></i><small>${isCard?'여기서 한 장을 골라요':'누르면 설명이 나와요'}</small></div>
  ${handCards(p.hand,isCard?sel:-1)}</section>
- <section class="panel pick">${net.toast?`<div class="toastBar">${net.toast}</div>`:''}${options}${cta}</section></div>`
+ <section class="panel pick">${net.toast?`<div class="toastBar">${net.toast}</div>`:net.notice?`<div class="errBar">${net.notice}</div>`:''}${options}${cta}</section></div>`
 }
 unseen=function(){
  const mc=myPickedCard(),pool=mc?[...g.public,mc]:[...g.public]
@@ -2568,11 +2515,23 @@ act=function(a){
  }
  else if(a==='speed'){
   speed=speed===1?2:speed===2?4:1
-  if(net.active&&net.role==='host'&&g)safeSend(net.tx.tick,{r:g.r,drawn:g.drawn,speed,paused})
+  if(net.active&&net.role==='host'&&g&&g.stage==='run')safeSend(net.tx.tick,{r:g.r,drawn:g.drawn,speed,paused})
  }
  else if(a==='drama')drama=!drama
  else if(a==='start'&&!net.active){modal='';paused=false;start(count)}
- else if(a==='resume'&&saved&&!net.active){me=0;g=saved;count=g.n;paused=g.stage==='run'}
+ else if(a==='resume'&&saved&&!net.active){
+  me=0;g=saved;count=g.n;paused=g.stage==='run'
+  if(g.p)g.p.forEach((p,i)=>{if(p.human===undefined)p.human=i===0;if(!p.step)p.step='pick'})
+  if(!g.drawn)g.drawn=[]
+  if(g.applied===undefined)g.applied=0
+  if(['double','place','card'].includes(g.stage)){
+   const cur=g.stage;g.stage='prep';g.p[0].step=cur
+   for(let i=1;i<g.p.length;i++){
+    g.p[i].step=(g.r===3&&!g.p[i].tix.some(t=>t.mul===2))?'double':'card'
+    finishBotPrep(i)
+   }
+  }
+ }
  else if(a==='home'&&!net.active){save();g=null;modal=''}
  else if(g){
   const st=myStage()
@@ -2606,9 +2565,76 @@ act=function(a){
    const i=g.sel;g.sel=-1
    if(st==='pick'&&g.turns[0]===me&&g.pool[i]){
     const r=g.risk;g.risk=false
-    if(net.role==='guest')safeSend(net
-
-
-
-
+    if(net.role==='guest')safeSend(net.tx.cmd,{cid:net.cid,type:'pick',id:i,risk:r})
+    else{pick(i,r);bots();if(net.active)hostSync()}
+   }else if(st==='double'&&g.p[me]?.tix[i]){
+    if(net.role==='guest')safeSend(net.tx.cmd,{cid:net.cid,type:'double',idx:i})
+    else{g.p[0].tix[i].mul=2;g.p[0].step=canPlace(0)?'place':'card';if(net.active)hostSync()}
+   }else if(st==='card'&&g.p[me]?.hand[i]){
+    if(net.role==='guest')safeSend(net.tx.cmd,{cid:net.cid,type:'card',idx:i})
+    else{g.p[0].pickedCard=g.p[0].hand.splice(i,1)[0];g.p[0].step='ready';checkAllReady();if(net.active)hostSync()}
+   }
+  }
+  else if(a==='launch'&&g.stage==='shuffle'&&(!net.active||net.role==='host')){
+   paused=false;g.stage='run'
+   if(net.active)hostSync()
+  }
+  else if(a==='pause'&&(!net.active||net.role==='host')){
+   paused=!paused
+   if(net.active){
+    net.manualPause=paused
+    if(g.stage==='run')safeSend(net.tx.tick,{r:g.r,drawn:g.drawn,speed,paused})
+   }
+  }
+  else if(a==='step'&&(!net.active||net.role==='host')){
+   paused=true;hostAdvance();return
+  }
+  else if(a==='skip'&&(!net.active||net.role==='host')){
+   paused=false;let j=0
+   while(g.stage==='run'&&j++<100){
+    const entry=g.idx===18?null:g.deck[g.idx]
+    g.drawn.push(entry);step()
+   }
+   g.applied=g.drawn.length
+   if(net.active){
+    safeSend(net.tx.tick,{r:g.r,drawn:g.drawn,skip:true,speed,paused})
+    hostSync()
+   }
+  }
+  else if(a==='settle'&&(!net.active||net.role==='host')){
+   settle();if(net.active)hostSync()
+  }
+  else if(a==='next'&&(!net.active||net.role==='host')){
+   next()
+   if(g.stage==='final')record=Math.max(record,g.p[me].cash)
+   if(net.active)hostSync()
+  }
+  else if(a==='guestReady'&&net.role==='guest'&&g.stage==='result'){
+   safeSend(net.tx.cmd,{cid:net.cid,type:'readyNext'})
+  }
+ }
+ render()
+}
+app.addEventListener('input',e=>{
+ if(e.target.id==='nickIn'){
+  const v=e.target.value.replace(/[<>&"']/g,'').slice(0,8)
+  net.nick=v;if(e.target.value!==v)e.target.value=v
+  try{localStorage.setItem('fr_nick',net.nick)}catch{}
+ }else if(e.target.id==='codeIn'){
+  const v=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)
+  net.inputCode=v;if(e.target.value!==v)e.target.value=v
+ }
+})
+app.addEventListener('keydown',e=>{
+ if(e.key!=='Enter')return
+ if(e.target.id==='codeIn'&&!net.loading)act('joinRoom')
+ else if(e.target.id==='nickIn'&&!net.loading)act('createRoom')
+})
+const origGameBack=window.gameBack
+window.gameBack=()=>{
+ if(origGameBack())return true
+ if(net.inLobby&&!net.active){act('closeOnline');return true}
+ return false
+}
+render()
 </script></body></html>
