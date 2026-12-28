@@ -1922,28 +1922,44 @@ render()
 /* === Trystero Host-Authoritative Multiplayer Patch === */
 let me=0
 const botNames=['하루','토리','보리','두리','라떼','우주','밤비','코코','구름','콩떡']
+const sigOrder=['nostr','torrent','mqtt']
+const sigLabels={nostr:'Nostr (기본)',torrent:'BitTorrent',mqtt:'MQTT'}
 const net={
- active:false,inLobby:false,role:'off',sig:'mqtt',code:'',inputCode:'',
+ active:false,inLobby:false,role:'off',sig:'nostr',code:'',inputCode:'',
  nick:'',cid:'',seat:0,room:null,tx:{},peers:new Set(),hostPeer:null,
- members:[],readyNext:{},loading:false,toast:'',err:'',notice:'',manualPause:false
+ members:[],readyNext:{},loading:false,loadingMsg:'',_reqId:0,toast:'',err:'',notice:'',manualPause:false
 }
 try{
  net.cid=sessionStorage.getItem('fr_cid')||''
  if(!net.cid){net.cid='c_'+Math.random().toString(36).slice(2,10);sessionStorage.setItem('fr_cid',net.cid)}
  net.nick=localStorage.getItem('fr_nick')||''
  const sp=new URLSearchParams(location.search),rm=sp.get('room'),sg=sp.get('sig')
- if(rm){net.inputCode=rm.toUpperCase().slice(0,6);net.sig=sg==='nostr'?'nostr':'mqtt';net.inLobby=true;tour=-1}
+ if(rm){net.inputCode=rm.toUpperCase().slice(0,6);net.sig=sigOrder.includes(sg)?sg:'nostr';net.inLobby=true;tour=-1}
 }catch{}
 
+function trysteroUrls(sig){
+ return [
+  `https://esm.sh/trystero@0.20.1/${sig}`,
+  `https://esm.run/trystero/${sig}`,
+  `https://esm.sh/trystero/${sig}`
+ ]
+}
+function importWithTimeout(url,ms=5000){
+ let timer
+ const timeout=new Promise((_,rej)=>{timer=setTimeout(()=>rej(new Error('응답 시간 초과('+Math.round(ms/1000)+'초)')),ms)})
+ return Promise.race([import(url),timeout]).finally(()=>clearTimeout(timer))
+}
 const trysteroCache={}
 async function loadTrystero(sig){
  if(trysteroCache[sig])return trysteroCache[sig]
- const urls=sig==='nostr'
-  ?['https://esm.sh/trystero/nostr','https://cdn.jsdelivr.net/npm/trystero/nostr/+esm']
-  :['https://esm.sh/trystero/mqtt','https://cdn.jsdelivr.net/npm/trystero/mqtt/+esm']
+ const urls=trysteroUrls(sig)
  let err=null
  for(const u of urls){
-  try{const m=await import(u);if(m?.joinRoom)return(trysteroCache[sig]=m)}catch(e){err=e}
+  try{
+   const raw=await importWithTimeout(u,5000)
+   const m=raw?.joinRoom?raw:raw?.default?.joinRoom?raw.default:null
+   if(m)return(trysteroCache[sig]=m)
+  }catch(e){err=e;console.warn('[Multiplayer] CDN 실패:',u,e)}
  }
  throw err||new Error('네트워크 모듈 로드 실패')
 }
@@ -1970,8 +1986,9 @@ function myPickedCard(){
  return net.role==='host'?(g.p[0]?.pickedCard||g.card):g.card
 }
 function leaveRoom(stayLobby=false){
+ net._reqId=(net._reqId||0)+1
  try{net.room?.leave()}catch{}
- Object.assign(net,{room:null,tx:{},hostPeer:null,active:false,role:'off',members:[],readyNext:{},loading:false,err:'',notice:'',manualPause:false,inLobby:stayLobby})
+ Object.assign(net,{room:null,tx:{},hostPeer:null,active:false,role:'off',members:[],readyNext:{},loading:false,loadingMsg:'',err:'',notice:'',manualPause:false,inLobby:stayLobby})
  net.peers.clear();me=0;g=null;paused=false;waiting=false;modal=''
  if(!stayLobby){try{const u=new URL(location.href);u.searchParams.delete('room');u.searchParams.delete('sig');history.replaceState(null,'',u)}catch{}}
  render()
@@ -2013,19 +2030,40 @@ function hostSync(noticeSeat=-1,noticeMsg=''){
 async function openRoom(role,rawCode){
  const code=(rawCode||makeCode()).trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)
  if(code.length<3){net.err='방 코드를 3자리 이상 입력해 주세요.';render();return}
+ if(typeof RTCPeerConnection==='undefined'){
+  net.err='이 브라우저는 WebRTC(P2P)를 지원하지 않아 멀티플레이가 어려워요.';render();return
+ }
+ if(!globalThis.crypto?.subtle){
+  net.err='보안 연결(HTTPS 또는 localhost)에서만 방을 만들 수 있어요.';render();return
+ }
  const nick=(net.nick||'').replace(/[<>&"']/g,'').trim().slice(0,8)||(role==='host'?'방장':'러너')
  net.nick=nick;try{localStorage.setItem('fr_nick',nick)}catch{}
- leaveRoom(true);net.loading=true;net.err='';render()
+ leaveRoom(true)
+ const reqId=net._reqId
+ net.loading=true;net.err='';net.loadingMsg=`${sigLabels[net.sig]||net.sig} 연결 준비 중...`;render()
+ let room=null
  try{
-  const {joinRoom}=await loadTrystero(net.sig)
-  const room=joinRoom({appId:'forest-rush-451-p2p'},'fr451-'+code)
+  const candidates=role==='host'?[net.sig,...sigOrder.filter(s=>s!==net.sig)]:[net.sig]
+  let lastErr=null,mod=null,usedSig=net.sig
+  for(const sig of candidates){
+   if(reqId!==net._reqId)return
+   net.loadingMsg=`${sigLabels[sig]||sig} 신호 채널 연결 중...`;render()
+   try{
+    mod=await loadTrystero(sig)
+    usedSig=sig;break
+   }catch(e){lastErr=e}
+  }
+  if(reqId!==net._reqId)return
+  if(!mod)throw lastErr||new Error('사용 가능한 신호 채널이 없어요.')
+  net.sig=usedSig
+  room=mod.joinRoom({appId:'forest-rush-451-p2p'},'fr451-'+code)
   const [sHello,gHello]=room.makeAction('hello')
   const [sLobby,gLobby]=room.makeAction('lobby')
   const [sSync,gSync]=room.makeAction('sync')
   const [sCmd,gCmd]=room.makeAction('cmd')
   const [sTick,gTick]=room.makeAction('tick')
   net.room=room;net.tx={hello:sHello,lobby:sLobby,sync:sSync,cmd:sCmd,tick:sTick}
-  net.active=true;net.role=role;net.code=code;net.loading=false
+  net.active=true;net.role=role;net.code=code;net.loading=false;net.loadingMsg=''
   if(role==='host'){
    me=0;net.seat=0
    net.members=[{cid:net.cid,peerId:'HOST',name:nick,seat:0,online:true}]
@@ -2163,7 +2201,13 @@ async function openRoom(role,rawCode){
   })
   render()
  }catch(e){
-  net.loading=false;net.err='P2P 연결 초기화에 실패했어요. 신호 방식을 바꿔 보세요.';render()
+  try{room?.leave()}catch{}
+  if(reqId!==net._reqId)return
+  console.error('[Multiplayer] 방 연결 실패:',e)
+  const detail=e?.message?String(e.message).slice(0,80):''
+  net.loading=false;net.loadingMsg=''
+  net.err='방 연결에 실패했어요. '+(detail?`(${detail}) `:'')+'네트워크나 브라우저 환경을 확인하고 다시 시도해 주세요.'
+  render()
  }
 }
 
@@ -2277,9 +2321,10 @@ function lobbyView(){
  ${!waitingRoom?`<div><h1>온라인 대기실</h1><p>중앙 서버 없이 방장 브라우저로 직접 연결해요.</p></div>
  <div class="lobbyBox">
   <label><small>내 닉네임</small><input id="nickIn" class="lobbyInput" maxlength="8" placeholder="닉네임 (최대 8자)" value="${net.nick.replace(/"/g,'&quot;')}"></label>
-  ${btn('createRoom',icon('play')+(net.loading?'연결 준비 중...':'방 만들기 (방장)'),'cta',net.loading?'disabled':'')}
+  ${btn('createRoom',icon('play')+(net.loading?(net.loadingMsg||'연결 준비 중...'):'방 만들기 (방장)'),'cta',net.loading?'disabled':'')}
+  ${net.loading?btn('cancelConnect','연결 취소','link'):''}
   <div class="joinRow"><input id="codeIn" class="lobbyInput codeInput" maxlength="6" placeholder="방 코드" value="${net.inputCode.replace(/"/g,'&quot;')}">${btn('joinRoom','참가','cta',net.loading?'disabled':'')}</div>
-  <div class="row"><small>신호 채널: <b>${net.sig==='mqtt'?'기본 (MQTT)':'예비 (Nostr)'}</b></small><i></i>${btn('toggleSig','채널 변경','link')}</div>
+  <div class="row"><small>신호 채널: <b>${sigLabels[net.sig]||net.sig.toUpperCase()}</b></small><i></i>${btn('toggleSig','채널 변경','link',net.loading?'disabled':'')}</div>
  </div>
  ${btn('closeOnline','혼자 놀기로 돌아가기','soft')}`:
  `<div class="roomBadge"><div><small>방 코드 (${net.sig.toUpperCase()})</small><strong>${net.code}</strong></div><div class="row">${btn('copyCode','코드 복사','soft')}${btn('copyLink','링크 복사','soft')}</div></div>
@@ -2493,14 +2538,15 @@ act=function(a){
  if(a==='openOnline'){net.inLobby=true;net.err='';render();return}
  if(a==='closeOnline'){leaveRoom(false);return}
  if(a==='leaveRoom'){leaveRoom(false);return}
- if(a==='toggleSig'){net.sig=net.sig==='mqtt'?'nostr':'mqtt';render();return}
+ if(a==='toggleSig'){net.sig=sigOrder[(sigOrder.indexOf(net.sig)+1)%sigOrder.length];render();return}
+ if(a==='cancelConnect'){leaveRoom(true);return}
  if(a==='createRoom'){openRoom('host',makeCode());return}
  if(a==='joinRoom'){openRoom('guest',net.inputCode);return}
  if(a==='copyCode'){copyText(net.code,'방 코드를 복사했어요!');return}
  if(a==='copyLink'){
   let link=net.code
-  try{const u=new URL(location.href);u.searchParams.set('room',net.code);u.searchParams.set('sig',net.sig);link=u.href}catch{}
-  copyText(link,'초대 링크를 복사했어요!');return
+  try{const u=new URL(location.href);if(/^https?:$/.test(u.protocol)){u.searchParams.set('room',net.code);u.searchParams.set('sig',net.sig);link=u.href}}catch{}
+  copyText(link,link===net.code?'방 코드를 복사했어요!':'초대 링크를 복사했어요!');return
  }
  if(a==='hostStart'&&net.role==='host'){modal='';paused=false;net.manualPause=false;start(count);render();return}
  if(a==='backToLobby'&&net.role==='host'){g=null;modal='';paused=false;hostBroadcastLobby({resetLobby:true});render();return}
