@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e4f6f1"><title>숲속 운동회 4.5.1 · 범프 러시</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e4f6f1"><title>숲속 운동회 4.6 · 범프 러시</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#38354d;--lav:#7662ce;--paper:#fffeff;--fog:#f6f5fb;--t:#716f89}
 html,body{margin:0;background:#ecebf7;color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Malgun Gothic",sans-serif;overscroll-behavior:none}
 button{cursor:pointer;background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0;font:inherit;font-weight:800;color:inherit;touch-action:manipulation;transition:transform .16s;user-select:none}
@@ -764,6 +764,55 @@ h1,h2,h3{letter-spacing:-.055em}p{color:#625d72;line-height:1.65}
 .offBadge{background:#ffe6ea;color:#b13c54;font-size:11px}
 .netChip{background:#e3f5ec;color:#1a6350;font-size:12px;font-weight:850;padding:0 10px;height:34px;border-radius:14px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .guestRunBar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f3effb;padding:7px 12px;border-radius:13px;font-size:13px;font-weight:750;color:#554688}
+
+/* Friends */
+.lounge{max-width:530px;margin:auto;background:#fffcf6;color:#1f423b;min-height:100dvh}
+.lounge header{padding:16px 20px;gap:12px;font-size:19px}
+.lounge header .icon,.lounge .count .icon{color:#285e51;background:#e8f1ea}
+.loungeBody{padding:0 21px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:13px}
+.loungeArt{position:relative;overflow:hidden;height:clamp(96px,18dvh,166px);border-radius:23px}
+.loungeArt>div{display:flex;justify-content:center;position:absolute;inset:17% 5% 6%;gap:2%}
+.loungeArt .av{height:100%;width:21%}
+.lounge p,.lounge small{color:#516b62;font-size:14px;margin:0;line-height:1.5}
+.lounge .lobbyBox{background:#fff;border:1px solid #dee9df;gap:14px;padding:17px;box-shadow:0 4px 10px #406b4108}
+.loungeInput,.lounge .lobbyInput{font:750 16px/1.2 system-ui,sans-serif;border:1.5px solid #d9e4de;background:#fbfcf9}
+.lounge input:focus{border:2px solid #47937c}
+.lounge label small{margin-bottom:6px}
+.lounge .joinRow{display:grid;grid-template-columns:minmax(0,1fr) 82px}
+.lounge .joinRow .soft{background:#dfefe7;color:#185544}
+.lounge .cta{background:#1c6956;color:white;border-radius:16px;min-height:50px;box-shadow:0 4px #124638;margin-bottom:3px}
+.lounge .link{color:#236454}
+.lounge .modeSwitch{display:grid;grid-template-columns:1fr 1fr;border-radius:17px;background:#eaf1ea;padding:4px}
+.modeSwitch button{min-height:40px;font-size:15px;border-radius:13px;color:#507268}
+.modeSwitch button[aria-pressed=true]{background:#fff;color:#134f40;box-shadow:0 2px 5px #22413915}
+.orLine{text-align:center;font-size:13px;font-weight:750;color:#637770;display:flex;gap:10px;align-items:center}
+.orLine:before,.orLine:after{content:"";height:1px;flex:1;background:#e6ebe5}
+.invite{padding:15px 19px;display:flex;align-items:center;justify-content:space-between;border-radius:20px;background:#19584c;color:white}
+.invite strong,.connecting strong{letter-spacing:.08em;font-size:clamp(23px,7.3vw,32px);font-weight:900}
+.invite small,.invite .link{color:#d9f4db;font-size:13px}
+.invite>div{display:grid;gap:3px}
+.invite .soft{min-height:40px;color:#244d42;background:#eff8df}
+.lounge .count{background:#edf5eb;gap:8px}
+.lounge .count small{font-size:12px}
+.lounge .count .icon{background:#fff;min-width:36px;width:36px;height:36px}
+.members{display:grid;gap:5px}
+.lounge .memberItem{height:clamp(36px,5.6dvh,49px);border:1px solid #e5e9df;color:#355949}
+.memberItem .av{width:30px;height:32px}
+.memberItem.mine{background:#e4f5e9;border-color:#a4dabe}
+.memberItem.autoSeat{border-style:dashed;background:#f6f5f8;color:#696281}
+.memberItem.autoSeat svg{margin:0 4px}
+.connecting{align-items:center;justify-content:center;text-align:center;margin:auto}
+.connecting .av{width:100px;height:130px}
+.playOnline{background:#e5f2eb;color:#1f6151;font-size:17px}
+#frToast{position:fixed;bottom:8%;z-index:200;left:50%;transform:translateX(-50%);padding:11px 16px;background:#183e38;color:white;border-radius:18px;width:max-content;max-width:90%;font-weight:750;pointer-events:none}
+.netChip{font:800 12px system-ui;letter-spacing:.03em}
+.netChip:before{content:"";width:7px;height:7px;background:#379675;border-radius:50%}
+.waitPanel,.totals tbody th,.memberItem b,.score,.pick h2{overflow-wrap:anywhere}
+.waitPanel{max-height:200px;overflow:auto}
+.totals tbody th{white-space:normal;max-width:100px}
+@media(max-width:540px){.game header .netChip{display:none}.lounge header{padding:12px 16px}.loungeBody{padding-inline:15px}.totals tbody th{max-width:72px}.lounge .count{padding:10px}}
+@media(max-height:690px){.loungeBody{gap:8px}.loungeArt{height:83px}.lounge .lobbyBox{padding:12px;gap:10px}.lounge header{padding-block:8px}.home .panel{gap:9px}.lounge .memberItem{height:34px}.invite{padding-block:9px}}
+
 </style></head><body><div id="app"></div><script>
 "use strict";
 const ids=[0,1,2,3],names=['루키','포포','모찌','콩이','모두'],people=['나','하루','토리','보리','두리','라떼','우주','밤비']
@@ -777,23 +826,7 @@ function shuffle(a){
  for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
  return a
 }
-function start(n){
- const bag=shuffle([...ids.flatMap(i=>[1,2,2,3,3,4,'u','d',-2,'x','x'].map(k=>[i,k])),...ids.map(()=>[4,'g'])])
- g={n,r:0,route:schedule(),pads:[],bag,p:people.slice(0,n).map(name=>({name,placedRound:null,deploy:1+Math.floor(Math.random()*3),rounds:[],cash:startingHearts,hand:bag.splice(0,3)}))}
- round()
-}
-function round(){
- const {n,p,bag}=g,r=++g.r,q=p.map((_,i)=>(i+r-1)%n),lanes=shuffle(ids.slice()),seq=shuffle(ids.slice())
- Object.assign(g,{stage:'pick',turns:q.concat(q.slice().reverse()),pool:[1,1,1,1],sel:-1,risk:false,
- public:shuffle([...ids.map(i=>[i,2]),...bag.splice(0,14-n)]),deck:[],u:ids.map(i=>({x:1,y:lanes[i],t:lanes[i]})),
- startLanes:lanes.slice(),clock:4,cut:0,out:[],lap:1,idx:0,win:-1,log:[],card:null,last:null,alert:'',title:'',msg:'',hit:-1,cues:[]})
- for(let j=4;j<2*n+3;j++)g.pool[seq[j%4]]++
- g.seats=ids.map(()=>[])
- g.capacity=g.pool.slice()
- planCourse(r)
- p.forEach(a=>{a.tix=[];a.delta=0})
- bots()
-}
+
 function value([i,k],id){
  if(i!==id)return 0
  let y=g.u[id].y
@@ -808,36 +841,7 @@ function pick(id,risk){
  g.pool[id]--
  return true
 }
-function bots(){
- while(g.turns.length&&g.turns[0]!==0){
-  let a=g.p[g.turns[0]],v=ids.map(i=>g.public.reduce((s,c)=>s+value(c,i),0)*.52+
-  Math.max(...a.hand.map(c=>value(c,i)))+Math.random()*4-(a.tix.some(t=>t.id===i)?4:0))
-  let id=best(ids.filter(i=>g.pool[i]),i=>v[i])
-  pick(id,Math.random()<(v[id]>6?.53:.26))
- }
- if(!g.turns.length){
-  g.stage=g.r===3?'double':'card'
-  if(g.r===3)for(let a of g.p.slice(1))best(a.tix,t=>Math.max(...a.hand.map(c=>value(c,t.id)))+(t.risk?.4:1)).mul=2
-  preparePads()
- }
-}
-function choose(){
- let i=g.sel
- if(i<0)return
- if(g.stage==='pick'&&g.pool[i]){pick(i,g.risk);g.risk=false;bots()}
- else if(g.stage==='double'){g.p[0].tix[i].mul=2;g.stage=canPlace(0)?'place':'card'}
- else if(g.stage==='card'){
-  g.deck=g.public.slice()
-  g.p.forEach((a,j)=>{
-   let score=c=>a.tix.reduce((v,t)=>v+value(c,t.id)*(t.risk?1.6:1)*t.mul,0)
-   let k=j?a.hand.indexOf(best(shuffle(a.hand),score)):i,c=a.hand.splice(k,1)[0]
-   if(!j)g.card=c
-   g.deck.push(c)
-  })
-  shuffle(g.deck);g.idx=3;g.stage='shuffle';g.msg='첫 카드를 뒤집어요!'
- }
- g.sel=-1
-}
+
 function order(){
  let u=g.u
  return ids.filter(i=>!u[i].out).sort((a,b)=>u[b].x-u[a].x||u[a].t-u[b].t).concat(g.out.slice().reverse())
@@ -1182,6 +1186,8 @@ function guide(){
   <div class="cheerGuide">${[false,true].map(r=>`<div><b>${heart(18)}${r?heart(18):''}${modeName(r)}</b>${rewardLine(r)}</div>`).join('')}</div>
   <div class="guideNote">${icon('bolt',17)}<span>마지막 경기에는 응원 하나를 골라요. 그 응원으로 받거나 잃는 하트가 두 배가 돼요.</span></div>
   <div class="faq">${faq('왜 고를 수 없는 친구가 있나요?','한 번 고를 때마다 응원석 한 자리가 차요. 다른 사람이 먼저 자리를 다 채우면 고를 수 없어요. 꽉 찬 자리를 누르면 누가 앉았는지 보여요.')}
+  ${faq('친구와 어떻게 놀아요?','모두 같은 버전에서 ‘친구와 함께’를 열어요. 한 명이 방을 만들고 나머지는 여섯 자리 코드를 입력해요. 한 기기에서 연습할 땐 ‘같은 브라우저’를 고르고 탭을 두 개 열어요.')}
+  ${faq('연결이 끊겼어요','방장이 방을 열어 두었다면 원래 탭에서 다시 연결하거나 같은 코드를 입력해 보세요. 내 자리를 컴퓨터가 이어받았다면 다음 판에 만나요. 방장이 방을 닫으면 모두의 경기가 끝나요.')}
   ${faq('같은 친구를 두 번 골라도 되나요?','빈자리가 있다면 괜찮아요. 모두 한 번씩 고른 뒤에는 반대 순서로 한 번씩 더 골라요.')}
   ${faq('점수표는 어떻게 읽나요?','각 경기에서 받은 하트와 잃은 하트를 표시해요. 합계에는 처음 받은 10개도 들어 있어요. 합계가 같으면 같은 등수예요.')}</div>`
  }else if(tab===1){
@@ -1242,7 +1248,7 @@ function handCards(hand,select=-1,demo=false){
 function ticket(t){
  return `<span class="stub"><span class="tag" ${col(t.id)}>${names[t.id]} ${t.risk?'격한':'보통'}</span>${t.mul===2?'<strong class="twice" aria-label="두 배">×2</strong>':''}</span>`
 }
-function tickets(){return `<div class="row tickets"><b>내 응원</b>${g.p[0].tix.map(ticket).join('')}<i></i>${btn('scores',icon('trophy',17)+'순위','link')}</div>`}
+
 
 const deltaText=n=>n>0?'+'+n:n<0?'−'+Math.abs(n):'0'
 const changeHearts=n=>`<span class="heartNum ${n<0?'loss':n===0?'unchanged':''}">${heart(21)}${deltaText(n)}</span>`
@@ -1263,21 +1269,7 @@ function seatTile(i,sel){
  return btn((full?'full':'sel')+i,`${av(i,!full)}<b>${names[i]}</b><span class="seatState">${full?icon('lock',12):''}${title}</span>`,
  'tile seatTile '+(full?'closedSeat':sel===i?'on':left===1?'lastSeat':''),col(i)+` aria-label="${label}" `+(full?'aria-haspopup="dialog"':`aria-pressed="${sel===i}"`))
 }
-function seatHelp(){
- const closed=ids.filter(i=>g.pool[i]===0)
- let message='응원할 친구를 고르면 빈자리가 하나 줄어요.'
- if(closed.length){
-  message=closed.map(i=>names[i]).join('·')+' 응원석은 꽉 찼어요. 빈자리를 골라요!'
- }else if(g.p[0].tix.length)message='빈자리가 있으면 같은 친구를 또 골라도 돼요.'
- return `<div class="seatHint" role="status">${chair(false)}<span>${message}</span></div>`
-}
-function fullInfo(id){
- const who=g.seats[id],capacity=g.capacity[id]
- return [`${names[id]} 응원석이 꽉 찼어요!`,
- `<div class="seatInfo" ${col(id)}>${av(id)}<h3>${capacity}자리 모두 주인이 있어요</h3><div class="seatGrid">${who.map(k=>`<div>${chair(true,k===0?'#fba4a6':'#bcafea')}<b>${k===0?'나':g.p[k].name}</b></div>`).join('')}</div></div>
- <p>${who.includes(0)?'내가 고른 자리도 하나 있어요. 나머지는 다른 친구들이 먼저 골랐어요.':'다른 친구들이 먼저 자리를 다 골랐어요.'} 이번에는 빈자리가 있는 다른 친구를 응원해 주세요.</p>
- ${btn('close','다른 응원석 보기','cta')}`]
-}
+
 function seatDemo(){
  return `<div class="demo seatDemo">
  <div class="demoLine"><div class="seatBuddy" style="background:#ffe7df">${av(0,false,true)}</div><h3>루키 응원석</h3><i></i><b>꽉 찼어요</b></div>
@@ -1287,33 +1279,7 @@ function seatDemo(){
 }
 
 
-function pre(){
- let p=g.p[0],stage=g.stage,isCard=stage==='card',sel=g.sel
- let lanes=ids.slice().sort((a,b)=>g.startLanes[a]-g.startLanes[b])
- let options,confirm
- if(stage==='pick'){
-  options=`<div class="row"><h2>${p.tix.length?'한 번 더 골라요!':'누구를 응원할까?'}</h2><i></i>${p.tix.map(ticket).join('')||btn('scores',icon('people',16)+g.n+'명','link')}</div>
-  ${seatHelp()}
-  <div class="choices">${ids.map(i=>seatTile(i,sel)).join('')}</div>
-  <div class="modes">${[false,true].map(r=>btn(r?'risk':'safe',`<b>${heart(17)}${r?heart(17):''}${modeName(r)}</b>${rewardLine(r)}`,'mode '+(r?'risk':'safe')+(g.risk===r?' active':''),`aria-pressed="${g.risk===r}"`)).join('')}</div>`
-  confirm=sel<0?'빈자리가 있는 친구를 골라요':names[sel]+' '+modeName(g.risk)+' 하기'
- }else if(stage==='double'){
-  options=`<div><h2>응원 하나를 두 배로!</h2><p>고른 응원은 받는 하트도, 잃는 하트도 두 배예요.</p></div>
-  <div class="modes">${p.tix.map((t,j)=>btn('sel'+j,`${av(t.id)}<b>${names[t.id]} · ${modeName(t.risk)}</b>${rewardLine(t.risk,2)}`,'tile '+(sel===j?'on':''),col(t.id))).join('')}</div>`
-  confirm='이 응원을 두 배로!'
- }else{
-  options=`${tickets()}<div><h2>${sel<0?'내 카드 한 장을 골라요':names[p.hand[sel][0]]+' · '+effect(p.hand[sel][1])}</h2><p>${sel<0?'내 카드 3장 중에서 달리기에 넣고 싶은 카드를 누르세요.':desc(p.hand[sel])}</p></div>
-  <div class="hint">${icon('shuffle')}<div>공개 카드 ${g.public.length}장 + 비밀 카드 ${g.n}장<small>18장을 섞고 3장을 빼요. 내 카드도 빠질 수 있어요!</small></div></div>`
-  confirm=icon('flag')+'이 카드로 출발!'
- }
- return `<div class="layout prep"><section class="deckarea ${isCard?'selecting':''}">
- <div class="row"><h2>${icon('cards',20)}공개 카드 <em>${g.public.length}장</em></h2><i></i>${btn('deck','어떻게 봐요? '+icon('info',16),'link')}</div>
- <div class="public">${publicRows(g.public,lanes,true)}</div>
- <div class="row"><h2>${icon('lock',18)}내 카드 <em>3장</em></h2><i></i><small>${isCard?'여기서 한 장을 골라요':'누르면 설명이 나와요'}</small></div>
- ${handCards(p.hand,isCard?sel:-1)}
- </section>
- <section class="panel pick">${options}${btn('go',confirm,'cta',sel<0?'disabled':'')}</section></div>`
-}
+
 function shufflePic(n=4){
  return `<div class="mix"><div class="formula"><div><b>${18-n}장</b>공개 카드</div><strong>+</strong><div><b>${n}장</b>한 명에 한 장</div><strong>=</strong><div><b>18장</b>모두 섞기</div></div>
  <div class="pile">${[-2,-1,0,1,2].map((v,i)=>`<div class="backcard" style="--x:${v*51}px;--r:${v*14}deg;--i:${i}">${heart(35)}</div>`).join('')}</div>
@@ -1391,53 +1357,7 @@ function dealMotion(){
  latest.animate([{transform:`translateX(${dx}px) rotateY(105deg) scale(.84)`,opacity:.1},{transform:'translateX(6px) rotateY(0) scale(1.06)',opacity:1,offset:.72},{transform:'none'}],{duration:time,easing:'ease-out'})
  back.animate([{transform:'rotate(0deg)'},{transform:'rotate(4deg) translateY(-3px)'},{transform:'none'}],{duration:time})
 }
-function unseen(){
- const pool=[...g.public,g.card]
- for(const [c] of g.log){
-  if(!c)break
-  const index=pool.findIndex(([id,k])=>id===c[0]&&k===c[1])
-  if(index>=0)pool.splice(index,1)
- }
- return `<details class="unseen"><summary>아직 안 나온 카드 보기</summary><p>공개 카드와 내가 낸 카드 중에서 이번 묶음에 나온 카드를 한 장씩 뺐어요.</p>
- ${pool.length?'<div class="public">'+publicRows(pool,ids.slice().sort((a,b)=>g.startLanes[a]-g.startLanes[b]))+'</div>':'<p>아는 카드는 모두 나왔어요.</p>'}
- <p>처음에 뺀 3장과 다른 친구의 비밀 카드는 알 수 없어요. 여기 있는 카드도 안 나올 수 있어요.</p></details>`
-}
-function eventLog(){
- let no=0,lap=1
- return ['달리기 기록',`<p>남은 카드 ${18-g.idx}장 · 내 카드　${names[g.card[0]]} ${short(g.card[1])}</p>${g.idx===18?'<p>이번 묶음을 다 썼어요.</p>':unseen()}<h3>카드가 나온 순서</h3>${g.log.length?'':'<p>아직 뒤집은 카드가 없어요.</p>'}`+g.log.slice().reverse().map(([c,msg])=>{
-  if(!c){no=0;return `<div class="row event">${icon('shuffle')}${++lap}번째 묶음 · ${msg}</div>`}
-  return `<div class="row event"><small>${++no}</small>${av(c[0],false,true)}<div>${names[c[0]]} · ${short(c[1])}<small>${msg}</small></div></div>`
- }).join('')+btn('deck','처음 공개 카드 보기','soft')]
-}
-function scoreTable(){
- const sorted=g.p.slice().sort((a,b)=>b.cash-a.cash)
- return `<table class="totals"><thead><tr><th>순위</th><th>이름</th>${[1,2,3].map(r=>`<th class="${g.r===r?'thisRound':''}">${r}경기</th>`).join('')}<th>합계</th></tr></thead>
- <tbody>${sorted.map(p=>`<tr class="${p===g.p[0]?'mine':''}"><td>${sorted.findIndex(x=>x.cash===p.cash)+1}등</td><th scope="row">${p.name}</th>${[0,1,2].map(j=>{
- const value=p.rounds[j]
- return `<td class="${g.r===j+1?'thisRound ':''}${value>0?'plus':value<0?'minus':''}">${value==null?'·':deltaText(value)}</td>`
- }).join('')}<td>${mood(p.cash)}</td></tr>`).join('')}</tbody></table>`
-}
-function result(){
- const p=g.p[0]
- return `<section class="recap"><div class="raceTop"><div class="row podium">${av(g.win,true)}<div><small>${g.r}번째 달리기</small><h1>${names[g.win]} 1등!</h1></div><i></i>${btn('log',icon('cards',16)+'기록','chip')}</div>${ranks()}
- <div class="myPicks"><div class="row"><b>내 응원</b><i></i>${changeHearts(p.delta)}</div>
- ${p.tix.map(t=>`<div class="row">${ticket(t)}<small>${order().indexOf(t.id)+1}등</small><i></i>${changeHearts(pay(t))}</div>`).join('')}</div></div>
- <div class="sheet"><div class="row"><h2>모두의 점수표</h2><i></i><small>시작 하트 ${startingHearts}개</small></div>${scoreTable()}
- ${btn('next',g.r===3?'최종 결과 보기':'다음 레이스 준비', 'cta')}</div></section>`
-}
 
-function scores(){
- let a=g.p.slice().sort((x,y)=>y.cash-x.cash)
- return a.map(p=>`<div class="row score ${p===g.p[0]?'me':''}"><b>${a.findIndex(q=>q.cash===p.cash)+1}등</b>${p.name}<div>${p.tix.map(ticket).join(' ')}</div><i></i>${mood(p.cash)}</div>`).join('')
-}
-function game(){
- let st=g.stage,rank=g.p.filter(a=>a.cash>g.p[0].cash).length+1
- if(['run','finish','place'].includes(st))return stadium(st==='place')
- return `<main class="game"><header>${['pick','double','card'].includes(st)?mapButton():brand}<span class="round">${['첫 번째','두 번째','마지막'][g.r-1]}</span><i></i>${btn('scores',mood(g.p[0].cash),'chip','aria-label="내 하트와 순위"')}${icons()}</header>
- ${st==='final'?`<section class="final panel"><div class="center">${icon('trophy',60)}<h1>${rank===1?'내가 응원왕!':'내 응원은 '+rank+'등!'}</h1><p>마지막에 남은 하트는 ${g.p[0].cash}개예요.</p></div>${scoreTable()}${btn('start','한 번 더 놀기','cta')}${btn('home','처음으로','soft')}</section>`:
- st==='result'?result():st==='shuffle'?`<section class="shuffling"><h1>카드를 섞어요!</h1><p>내가 넣은 카드　${names[g.card[0]]} · ${effect(g.card[1])}</p>${shufflePic(g.n)}${btn('launch','바로 출발','link')}</section>`:
- pre()}</main>`
-}
 function dialogBody(){
  if(/^full[0-3]$/.test(modal))return fullInfo(Number(modal.slice(-1)))
  if(modal==='map')return mapSheet()
@@ -1476,32 +1396,7 @@ function putPad(owner,kind,x,y,dy){
  g.pads.push({owner,round:g.r,kind,x,y,dy:y===0?1:y===3?-1:dy<0?-1:1,used:false})
  return true
 }
-function preparePads(){
- g.p.forEach((player,owner)=>{
-  if(!owner||!canPlace(owner)||player.deploy!==g.r)return
-  const favored=player.tix.map(t=>g.startLanes[t.id])
-  const kind=shuffle(['jump','spin','bump'])[0]
-  const lanes=shuffle(ids.filter(y=>favored.includes(y)===(kind==='jump')))
-  for(const y of lanes.concat(ids)){
-   const x=shuffle([3,4,5,6,7,8,2,9].filter(x=>vacant(x,y)))[0]
-   if(x&&putPad(owner,kind,x,y,Math.random()<.5?-1:1))break
-  }
- })
- if(g.stage==='card'&&canPlace(0))g.stage='place'
-}
-function placementAction(a){
- if(!canPlace(0))return false
- if(a==='later'&&g.r<3){g.tile=null;g.stage='card'}
- else if(a==='install'&&g.tile){
-  if(putPad(0,g.kind,g.tile.x,g.tile.y,g.dy)){g.tile=null;g.stage='card'}
- }else if(a.startsWith('device-')&&Object.hasOwn(deviceNames,a.slice(7)))g.kind=a.slice(7)
- else if(a==='turn'&&g.tile&&[1,2].includes(g.tile.y))g.dy*=-1
- else if(/^cell[2-9][0-3]$/.test(a)){
-  const x=+a[4],y=+a[5]
-  if(vacant(x,y))g.tile={x,y}
- }else return false
- return true
-}
+
 function lanePads(y){
  const ps=g.pads.filter(p=>p.y===y).sort((a,b)=>a.x-b.x)
  if(!ps.length)return ''
@@ -1527,15 +1422,6 @@ function workshop(){
  </section>`
 }
 
-function deviceList(){
- const rows=g.pads.slice().sort((a,b)=>a.owner-b.owner).map(p=>{
-  const where=(p.y+1)+'번 길 · '+(p.x-1)+'칸'
-  return '<div class="'+(p.owner===0?'ownDevice':'')+'">'+padArt(p)+'<b>'+g.p[p.owner].name+'</b> '+where+(p.used?' · 작동 완료':p.x<g.cut?' · 코스 밖':'')+'</div>'
- })
- if(g.p[0].placedRound && g.p[0].placedRound<g.r)rows.unshift('<div class="ownDevice">'+g.p[0].placedRound+'경기에 배치 완료</div>')
- if(canPlace(0))rows.unshift('<div class="ownDevice">내 장치 1개 남음</div>')
- return rows.join('')
-}
 
 function skyBand(){return '<div class="horizon">'+panorama(g.course,true)+'</div>'}
 function athlete(i){
@@ -1554,9 +1440,7 @@ function athlete(i){
  <g class="scarf"><path d="M-9 2Q-37 -6 -59 4L-50 7 -56 14 Q-24 8 -8 11Z" fill="${dark}"/></g>
  ${arm(1)}<g class="head">${face}</g></g></g></svg>`
 }
-function racer(i,m){
- return `<div class="unit ${m.down?'down':''} ${g.win===i?'winner':''}" id="u${i}" style="--offset:-${i*.37}s;left:${100*(m.x+.5)/11}%;top:${25*(m.y+.5)}%">${athlete(i)}${m.down?'<b>×</b>':g.p[0].tix.some(t=>t.id===i)?`<b>${heart(15)}</b>`:''}</div>`
-}
+
 function board(placing){
  const winner=g.stage==='finish',active=winner?g.win:g.last?.[0]
  const marks=Array.from({length:8},(_,j)=>`<span style="left:${100*(j+2)/11}%"></span>`).join('')
@@ -1570,27 +1454,7 @@ function board(placing){
  ${g.u.map((m,i)=>m.out?'':racer(i,m)).join('')}</div>
  </section>`
 }
-function runPanel(){
- const c=g.last,won=g.stage==='finish'
- const title=won?names[g.win]+' 우승!':c?names[c[0]]+' · '+short(c[1]):g.log.length?'다시 섞기':'준비, 출발!'
- const msg=won?g.title:waiting?g.alert:g.title&&!g.tricks.length?g.title:g.msg
- return `<section class="console">
- ${net.notice?`<div class="errBar">${net.notice}</div>`:''}
- <div class="liveText ${waiting?'closeRace':''}" aria-live="polite">${icon('bolt',17)}<b>${title}</b><span>${msg}</span></div>
- ${strip()}
- ${won?btn('settle','모두의 점수 보기','cta'):`<div class="controls">${btn('pause',icon(paused?'play':'pause',15)+(paused?'계속':'일시정지'),'soft')}${btn('speed',icon('double',15)+speed+'배속','soft')}${btn(paused?'step':'skip',paused?'한 장 보기':'결과 보기','soft')}</div>`}
- </section>`
-}
-function stadium(placing){
- const course=courses[g.course]
- return `<main class="game stadium ${placing?'workMode':'racing'}">
- <header><span class="match">${g.r} / 3</span>${btn('map',icon('flag',16)+course.name,'courseBtn')}<i></i>
- ${placing?btn('deck',icon('cards',17)+'카드','link'):btn('log',icon('cards',17)+'기록','link')}
- ${btn('scores',mood(g.p[0].cash),'chip','aria-label="내 하트와 순위"')}${icons()}</header>
- ${board(placing)}
- <div class="underTrack">${tickets()}${placing?'':ranks()}</div>
- ${placing?workshop():runPanel()}</main>`
-}
+
 function syncField(){
  app.classList.toggle('wide',!!$('track'))
  if(!$('track'))return
@@ -1656,7 +1520,10 @@ function sprinkles(host,x,y,kind='petals',n=14){
 function advance(){
  waiting=false
  const prev=g.u.map(m=>({...m}))
- step();render();dealMotion()
+ step();render();animateStep(prev)
+}
+function animateStep(prev){
+ dealMotion()
  const tr=$('track')
  if(!tr||reduced||!tr.animate)return
  const w=tr.clientWidth/11,h=tr.clientHeight/4,won=g.stage==='finish',pace=speed
@@ -1795,80 +1662,20 @@ try{
  }
  if(data){({count,saved,speed,drama,record,seen}=data)}
 }catch{}
-function save(){
- if(g)saved=g.stage==='final'?null:g
- try{localStorage.setItem(key,JSON.stringify({count,saved,speed,drama,record,seen}))}catch{}
-}
+
 function dialog(){
  let [t,d]=dialogBody()
  return `<div id="cover"><div role="dialog" aria-modal="true" aria-label="${t}" class="${modal.startsWith('help')||modal==='map'||modal==='deck'?'book':''}"><div class="row"><h2>${t}</h2><i></i>${btn('close',icon('close'),'icon','aria-label="닫기"')}</div><section>${d}</section></div></div>`
 }
-function render(){
- clearTimeout(clock);save()
- app.innerHTML=tour>=0?lesson():(g?game():home())+(modal?dialog():'')
- followCards()
- syncField()
- if(document.hidden||modal||tour>=0)return
- if(!g)return
- if(g.stage==='shuffle')clock=setTimeout(()=>act('launch'),3000)
- if(g.stage==='finish')clock=setTimeout(()=>act('settle'),2750)
- if(g.stage==='run'&&!paused){
-  clock=setTimeout(()=>{
-   if(!waiting&&drama&&!reduced&&speed===1&&g.alert&&g.cues.length<2&&!g.cues.includes(g.alert)){
-    waiting=true;g.cues.push(g.alert)
-    try{navigator.vibrate?.([45,110,50,350,45,110,50])}catch{}
-    render()
-   }else advance()
-  },waiting?1100:1500/speed)
- }
-}
+
 function showLesson(n){
  modal='';waiting=false
- if(g?.stage==='run')paused=true
+ if(!net.active&&g?.stage==='run')paused=true
  if(n>=lessons.length){seen=true;tour=-1}
  else tour=Math.max(0,n)
  render()
 }
-function act(a){
 
- if(tour>=0){
-  if(a==='end')showLesson(lessons.length)
-  else if(a==='forward')showLesson(tour+1)
-  else if(a==='prev')showLesson(tour-1)
-  else if(/^tour[0-9]+$/.test(a))showLesson(+a.slice(4))
-  return
- }
- if(a==='tutorial'){showLesson(0);return}
- waiting=false
- if(['map','help','helpMap','helpCards','menu','deck','log','scores','new'].includes(a))modal=a
- else if(a==='close')modal=''
- else if(a==='minus'||a==='plus')count=Math.max(3,Math.min(8,count+(a==='plus'?1:-1)))
- else if(a==='speed')speed=speed===1?2:speed===2?4:1
- else if(a==='drama')drama=!drama
- else if(a==='start'){modal='';paused=false;start(count)}
- else if(a==='resume'&&saved){g=saved;count=g.n;paused=g.stage==='run'}
- else if(a==='home'){save();g=null;modal=''}
- else if(g){
-  if(g.stage==='place'&&placementAction(a)){render();return}
-  if(/^draw[0-9]+$/.test(a))modal=a
-  else if(a.startsWith('hand')){let j=+a.slice(-1);if(g.stage==='card')g.sel=j;else modal='detail'+j}
-  else if(/^full[0-3]$/.test(a)&&g.stage==='pick')modal=a
-  else if(/^sel[0-3]$/.test(a)){
-   const id=+a.slice(-1)
-   if(g.stage==='pick'&&!g.pool[id])modal='full'+id
-   else g.sel=id
-  }
-  else if(a==='safe'||a==='risk')g.risk=a==='risk'
-  else if(a==='go')choose()
-  else if(a==='launch'&&g.stage==='shuffle'){paused=false;g.stage='run'}
-  else if(a==='pause')paused=!paused
-  else if(a==='step'){paused=true;advance();return}
-  else if(a==='skip'){paused=false;let j=0;while(g.stage==='run'&&j++<100)step()}
-  else if(a==='settle')settle()
-  else if(a==='next'){next();if(g.stage==='final')record=Math.max(record,g.p[0].cash)}
- }
- render()
-}
 let gesture=null,suppressTap=false
 app.addEventListener('pointerdown',e=>{
  suppressTap=false
@@ -1909,6 +1716,11 @@ window.gameBack=()=>{
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')window.gameBack()})
 document.addEventListener('visibilitychange',()=>{
+ if(net.active){
+  // Don't cancel the host's race timer when switching to a guest tab.
+  if(!document.hidden&&net.role==='host'&&g)hostSync()
+  return
+ }
  if(document.hidden){
   clearTimeout(clock);waiting=false
   if(!net.active&&g?.stage==='run')paused=true
@@ -1918,31 +1730,68 @@ document.addEventListener('visibilitychange',()=>{
 window.addEventListener('pagehide',save)
 window.addEventListener('resize',followCards)
 if(!seen)tour=0
-render()
-/* === Trystero Host-Authoritative Multiplayer Patch === */
+
+/* Forest Rush 4.6 · one authoritative host, per-seat state. */
 let me=0
 const botNames=['하루','토리','보리','두리','라떼','우주','밤비','코코','구름','콩떡']
 const sigOrder=['nostr','torrent','mqtt']
-const sigLabels={nostr:'Nostr (기본)',torrent:'BitTorrent',mqtt:'MQTT'}
+const sigLabels={nostr:'Nostr',torrent:'BitTorrent',mqtt:'MQTT',tabs:'같은 브라우저'}
+const modes={N:'nostr',T:'torrent',M:'mqtt',L:'tabs'}
+const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('')
+const cleanName=s=>typeof s==='string'?Array.from(s.normalize('NFC').replace(/[<>&"'\x00-\x1f\u202a-\u202e\u2066-\u2069]/g,'').trim()).slice(0,8).join(''):''
+const cleanCode=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)
 const net={
  active:false,inLobby:false,role:'off',sig:'nostr',code:'',inputCode:'',
  nick:'',cid:'',seat:0,room:null,tx:{},peers:new Set(),hostPeer:null,
- members:[],readyNext:{},loading:false,loadingMsg:'',_reqId:0,toast:'',err:'',notice:'',manualPause:false
+ members:[],readyNext:{},loading:false,loadingMsg:'',_reqId:0,err:'',notice:'',
+ rev:0,gameId:'',seq:0,epoch:'',pending:null,solo:null
 }
-try{
- net.cid=sessionStorage.getItem('fr_cid')||''
- if(!net.cid){net.cid='c_'+Math.random().toString(36).slice(2,10);sessionStorage.setItem('fr_cid',net.cid)}
- net.nick=localStorage.getItem('fr_nick')||''
- const sp=new URLSearchParams(location.search),rm=sp.get('room'),sg=sp.get('sig')
- if(rm){net.inputCode=rm.toUpperCase().slice(0,6);net.sig=sigOrder.includes(sg)?sg:'nostr';net.inLobby=true;tour=-1}
-}catch{}
-
+try{net.nick=cleanName(localStorage.getItem('fr_nick'))}catch{}
+const invitation=cleanCode(new URLSearchParams(location.search).get('room'))
+if(invitation){net.inputCode=invitation;net.sig=modes[invitation[0]]||'nostr';net.inLobby=true;tour=-1}
 function trysteroUrls(sig){
- return [
-  `https://esm.sh/trystero@0.20.1/${sig}`,
-  `https://esm.run/trystero/${sig}`,
-  `https://esm.sh/trystero/${sig}`
- ]
+ return ['https://esm.sh/trystero@0.20.1/'+sig+'?bundle','https://cdn.jsdelivr.net/npm/trystero@0.20.1/'+sig+'/+esm','https://esm.sh/trystero@0.21.8/'+sig+'?bundle']
+}
+// Same-browser rooms stay on this device. A separate per-tab inbox
+// keeps private state off the room discovery channel.
+function tabRoom(code,role){
+ const id=token(),room='forest46-'+code,bc=new BroadcastChannel(room),inbox=new BroadcastChannel(room+id)
+ const peers=new Map(),rx=Object.create(null)
+ let joined=()=>{},gone=()=>{},closed=false
+ function add(pid){
+  if(peers.has(pid)||!pid||pid===id||!(/^[a-f0-9]{32}$/).test(pid))return
+  peers.set(pid,new BroadcastChannel(room+pid))
+  joined(pid)
+ }
+ function send(pid,type,data){peers.get(pid)?.postMessage({from:id,type,data})}
+ inbox.onmessage=({data:m})=>{
+  if(closed)return
+  if(m.type==='welcome'&&role==='guest'&&!peers.size){add(m.from);return}
+  if(!peers.has(m.from))return
+  if(m.type==='left'){
+   peers.get(m.from).close();peers.delete(m.from);gone(m.from);return
+  }
+  rx[m.type]?.(m.data,m.from)
+ }
+ bc.onmessage=({data:d})=>{
+  if(closed||role!=='host'||d.type!=='find')return
+  add(d.from);send(d.from,'welcome')
+ }
+ function find(){if(!closed&&role==='guest'&&!peers.size)bc.postMessage({type:'find',from:id})}
+ const timer=setInterval(find,1400);setTimeout(find,0)
+ function leave(){
+  if(closed)return
+  closed=true;clearInterval(timer)
+  for(const [pid,other] of peers){send(pid,'left');other.close()}
+  peers.clear();bc.close();inbox.close()
+  window.removeEventListener('pagehide',onHide)
+ }
+ function onHide(e){if(!e.persisted)leave()}
+ window.addEventListener('pagehide',onHide)
+ return {
+  makeAction(k){return [(v,target)=>{if(target)send(target,k,v);else for(const pid of peers.keys())send(pid,k,v)},cb=>rx[k]=cb]},
+  onPeerJoin(cb){joined=cb},onPeerLeave(cb){gone=cb},leave
+ }
 }
 function importWithTimeout(url,ms=5000){
  let timer
@@ -1964,18 +1813,21 @@ async function loadTrystero(sig){
  throw err||new Error('네트워크 모듈 로드 실패')
 }
 function flashToast(msg){
- net.toast=msg;render()
- setTimeout(()=>{if(net.toast===msg){net.toast='';render()}},2200)
+ document.getElementById('frToast')?.remove()
+ const t=document.createElement('div');t.id='frToast';t.textContent=msg;t.setAttribute('role','status');document.body.append(t)
+ setTimeout(()=>t.remove(),2600)
 }
 async function copyText(txt,label){
- try{await navigator.clipboard.writeText(txt)}catch{
-  const ta=document.createElement('textarea');ta.value=txt;document.body.append(ta);ta.select();document.execCommand('copy');ta.remove()
+ let ok=false
+ try{await navigator.clipboard.writeText(txt);ok=true}catch{
+  const ta=document.createElement('textarea');ta.value=txt;document.body.append(ta);ta.select()
+  try{ok=document.execCommand('copy')}catch{}ta.remove()
  }
- flashToast(label)
+ flashToast(ok?label:'복사하지 못했어요. 방 코드를 직접 알려 주세요.')
 }
 function makeCode(){
  const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
- return Array.from({length:4},()=>chars[Math.floor(Math.random()*chars.length)]).join('')
+ return Object.keys(modes).find(x=>modes[x]===net.sig)+Array.from(crypto.getRandomValues(new Uint8Array(5)),v=>chars[v%32]).join('')
 }
 function myStage(){
  if(!g)return ''
@@ -1986,20 +1838,29 @@ function myPickedCard(){
  return net.role==='host'?(g.p[0]?.pickedCard||g.card):g.card
 }
 function leaveRoom(stayLobby=false){
- net._reqId=(net._reqId||0)+1
- try{net.room?.leave()}catch{}
- Object.assign(net,{room:null,tx:{},hostPeer:null,active:false,role:'off',members:[],readyNext:{},loading:false,loadingMsg:'',err:'',notice:'',manualPause:false,inLobby:stayLobby})
+ net._reqId++
+ clearTimeout(net.searchTimer);clearTimeout(net.retryTimer)
+ const old=net.room
+ if(net.role==='host'&&old)safeSend(net.tx.hello,{role:'closed',code:net.code})
+ if(net.solo){({count,speed,drama}=net.solo);net.solo=null}
+ Object.assign(net,{room:null,tx:{},hostPeer:null,active:false,role:'off',members:[],readyNext:{},loading:false,loadingMsg:'',err:'',notice:'',inLobby:stayLobby,seat:0,rev:0,gameId:'',pending:null,epoch:'',seq:0,joined:false})
  net.peers.clear();me=0;g=null;paused=false;waiting=false;modal=''
+ try{Promise.resolve(old?.leave()).catch(()=>{})}catch{}
  if(!stayLobby){try{const u=new URL(location.href);u.searchParams.delete('room');u.searchParams.delete('sig');history.replaceState(null,'',u)}catch{}}
  render()
 }
 function safeSend(fn,data,target){
  if(!fn||!net.room)return
- try{const payload=JSON.parse(JSON.stringify(data));target?fn(payload,target):fn(payload)}catch{}
+ const room=net.room
+ const fail=()=>{if(room===net.room)flashToast('연결이 불안정해요. 전송 상태를 확인해 주세요.')}
+ try{const payload=JSON.parse(JSON.stringify(data));Promise.resolve(target?fn(payload,target):fn(payload)).catch(fail)}catch{fail()}
 }
+function liveGuests(){return net.members.filter(m=>m.seat>0&&m.online&&m.peerId&&(!g||g.p[m.seat]?.human))}
 function hostBroadcastLobby(extra={}){
  if(net.role!=='host')return
- safeSend(net.tx.lobby,{code:net.code,count,members:net.members.map(({cid,name,seat,online})=>({cid,name,seat,online})),...extra})
+ const rev=++net.rev
+ const members=net.members.map(({name,seat,online})=>({name,seat,online}))
+ for(const m of liveGuests())safeSend(net.tx.lobby,{code:net.code,count,members,seat:m.seat,epoch:net.epoch,rev,...extra},m.peerId)
 }
 function sanitizeFor(seat){
  return {
@@ -2008,206 +1869,228 @@ function sanitizeFor(seat){
   public:g.public,pads:g.pads,u:g.u,startLanes:g.startLanes,
   clock:g.clock,cut:g.cut,out:g.out,lap:g.lap,idx:g.idx,win:g.win,
   log:g.log,last:g.last,alert:g.alert,title:g.title,msg:g.msg,
-  hit:g.hit,cues:g.cues,applied:g.drawn?.length||0,
+  hit:g.hit,cues:g.cues,frames:g.frames||[],tricks:g.tricks||[],
   card:g.p[seat]?.pickedCard||null,
   p:g.p.map((a,j)=>({
    name:a.name,human:a.human,offline:!!a.offline,step:a.step,
    placedRound:a.placedRound,rounds:a.rounds,cash:a.cash,tix:a.tix,delta:a.delta,
-   hand:j===seat?a.hand:a.hand.map(()=>[0,1])
+   hand:j===seat?a.hand:[]
   }))
  }
 }
-function hostSync(noticeSeat=-1,noticeMsg=''){
+function hostSync(noticeSeat=-1,noticeMsg='',animate=false){
  if(!net.active||net.role!=='host'||!g)return
- for(const m of net.members){
-  if(m.seat===0||!m.online||!m.peerId)continue
+ const rev=++net.rev
+ for(const m of liveGuests()){
   safeSend(net.tx.sync,{
-   seat:m.seat,g:sanitizeFor(m.seat),speed,paused,readyMap:net.readyNext,
-   notice:m.seat===noticeSeat?noticeMsg:''
+   epoch:net.epoch,match:net.gameId,rev,ack:m.seq||0,seat:m.seat,g:sanitizeFor(m.seat),speed,paused,waiting,animate,
+   readyMap:net.readyNext,notice:m.seat===noticeSeat?noticeMsg:''
   },m.peerId)
  }
 }
+function compactSeats(){
+ net.members=net.members.filter(m=>m.online&&!m.retired)
+ net.members.forEach((m,i)=>{m.seat=i})
+ net.readyNext={}
+}
+function clearPending(){
+ clearTimeout(net.retryTimer);net.pending=null
+}
+function guestCommand(data){
+ if(net.role!=='guest'||!net.hostPeer||!net.joined||net.pending||!g)return
+ const packet={...data,epoch:net.epoch,match:net.gameId,r:g.r,seq:++net.seq,turn:g.turns.length}
+ net.pending=packet
+ let tries=0
+ function transmit(){
+  if(net.pending!==packet)return
+  if(++tries>3){disconnected();return}
+  safeSend(net.tx.cmd,packet,net.hostPeer)
+  net.retryTimer=setTimeout(transmit,2400)
+ }
+ transmit()
+}
+function hostCommand(data,pid){
+ if(!g||!data||net.role!=='host'||data.epoch!==net.epoch||data.match!==net.gameId||!Number.isSafeInteger(data.seq))return
+ const m=net.members.find(x=>x.peerId===pid&&x.online&&!x.retired)
+ if(!m||!m.seat||!g.p[m.seat]?.human)return
+ const s=m.seat,pl=g.p[s]
+ if(data.seq<=m.seq){hostSync();return}
+ m.seq=data.seq
+ if(g.r!==data.r){hostSync();return}
+ let warn=''
+ const index=Number.isInteger(data.idx)?data.idx:-1
+ if(data.type==='pick'&&g.stage==='pick'&&g.turns[0]===s&&data.turn===g.turns.length&&ids.includes(data.id)&&g.pool[data.id]>0){
+  pick(data.id,data.risk===true);bots()
+ }else if(data.type==='double'&&g.stage==='prep'&&pl.step==='double'&&pl.tix[index]){
+  pl.tix[index].mul=2;pl.step=canPlace(s)?'place':'card'
+ }else if(data.type==='padLater'&&g.stage==='prep'&&pl.step==='place'&&g.r<3){
+  pl.step='card'
+ }else if(data.type==='padPut'&&g.stage==='prep'&&pl.step==='place'){
+  if(typeof data.kind==='string'&&[1,-1].includes(data.dy)&&putPad(s,data.kind,data.x,data.y,data.dy))pl.step='card'
+  else warn='다른 친구가 먼저 놓았어요. 빈 칸을 골라 주세요.'
+ }else if(data.type==='card'&&g.stage==='prep'&&pl.step==='card'&&pl.hand[index]){
+  pl.pickedCard=pl.hand.splice(index,1)[0];pl.step='ready';checkAllReady()
+ }else if(data.type==='readyNext'&&g.stage==='result'){
+  net.readyNext[s]=data.ready===true
+ }else{hostSync();return}
+ if(g.tile&&!vacant(g.tile.x,g.tile.y)){g.tile=null;flashToast('다른 친구가 먼저 놓았어요. 빈 칸을 골라 주세요.')}
+ hostSync(s,warn);render()
+}
+function disconnected(){
+ clearPending();net.hostPeer=null;net.joined=false
+ net.notice='방장과 연결이 끊겼어요.';modal='';render()
+}
+function failRoom(msg){
+ leaveRoom(true);net.err=msg;render()
+}
+function validEnvelope(data,pid){
+ return net.role==='guest'&&pid===net.hostPeer&&data?.epoch===net.epoch&&Number.isSafeInteger(data.rev)&&data.rev>net.rev&&Number.isInteger(data.seat)&&data.seat>0&&data.seat<8
+}
+function guestSync(d,pid){
+ if(!validEnvelope(d,pid)||!d.g||!Array.isArray(d.g.p)||!d.g.p[d.seat]?.human)return
+ const ng=d.g
+ if(!['pick','prep','shuffle','run','finish','result','final'].includes(ng.stage)||ng.p.length!==ng.n||ng.n>8||ng.n<3||!Array.isArray(ng.u)||ng.u.length!==4)return
+ const prev=g,prevSt=myStage(),same=net.gameId===d.match&&prev?.r===ng.r
+ net.seat=me=d.seat;net.rev=d.rev;net.gameId=d.match;net.joined=true;net.notice='';clearTimeout(net.searchTimer)
+ if(net.pending&&(!same||d.ack>=net.pending.seq))clearPending()
+ net.seq=Math.max(net.seq,d.ack||0)
+ net.readyNext=d.readyMap||{}
+ if(d.notice)flashToast(d.notice)
+ speed=[1,2,4].includes(d.speed)?d.speed:1;paused=!!d.paused;waiting=!!d.waiting
+ ng.deck=[];g=ng
+ const st=myStage()
+ if(same&&prevSt===st&&(st!=='pick'||prev.turns.length===g.turns.length)){
+  Object.assign(g,{sel:prev.sel,risk:prev.risk,kind:prev.kind,dy:prev.dy,tile:prev.tile&&vacant(prev.tile.x,prev.tile.y)?prev.tile:null})
+  if(prev.tile&&!g.tile&&!d.notice)flashToast('다른 친구가 먼저 놓았어요. 빈 칸을 골라 주세요.')
+ }else{
+  Object.assign(g,{sel:-1,risk:false,tile:null,kind:'jump',dy:1})
+  modal='';tour=-1
+ }
+ if(g.stage==='final')record=Math.max(record,g.p[me].cash)
+ render()
+ if(d.animate&&same&&prev.stage==='run'&&ng.log.length===prev.log.length+1&&ng.frames.length&&$('track'))animateStep(prev.u)
+}
+function searchTimeout(){
+ clearTimeout(net.searchTimer)
+ net.searchTimer=setTimeout(()=>{if(!net.joined&&net.role==='guest')failRoom('방을 찾지 못했어요. 방장이 대기 중인지, 코드와 버전이 같은지 확인해 주세요.')},22000)
+}
+function roomSecret(code){
+ let key='fr46:'+code,v
+ try{v=sessionStorage.getItem(key)}catch{}
+ if(!v||!/^[a-f0-9]{32}$/.test(v)){v=token();try{sessionStorage.setItem(key,v)}catch{}}
+ return v
+}
 async function openRoom(role,rawCode){
- const code=(rawCode||makeCode()).trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)
- if(code.length<3){net.err='방 코드를 3자리 이상 입력해 주세요.';render();return}
- if(typeof RTCPeerConnection==='undefined'){
-  net.err='이 브라우저는 WebRTC(P2P)를 지원하지 않아 멀티플레이가 어려워요.';render();return
+ if(net.loading)return
+ const code=cleanCode(rawCode)
+ if(code.length!==6||!Object.hasOwn(modes,code[0])){net.err='방장이 보낸 여섯 자리 코드를 입력해 주세요.';render();return}
+ net.sig=modes[code[0]]
+ if(net.sig==='tabs'?typeof BroadcastChannel==='undefined':typeof RTCPeerConnection==='undefined'||!globalThis.crypto?.subtle){
+  net.err='이 기기에서는 방에 연결할 수 없어요. Chrome에서 열거나 HTTPS를 사용해 주세요.';render();return
  }
- if(!globalThis.crypto?.subtle){
-  net.err='보안 연결(HTTPS 또는 localhost)에서만 방을 만들 수 있어요.';render();return
- }
- const nick=(net.nick||'').replace(/[<>&"']/g,'').trim().slice(0,8)||(role==='host'?'방장':'러너')
+ const nick=cleanName(net.nick)||(role==='host'?'방장':'러너')
  net.nick=nick;try{localStorage.setItem('fr_nick',nick)}catch{}
  leaveRoom(true)
+ net.solo={count,speed,drama}
  const reqId=net._reqId
- net.loading=true;net.err='';net.loadingMsg=`${sigLabels[net.sig]||net.sig} 연결 준비 중...`;render()
+ net.loading=true;net.loadingMsg='연결 준비 중…';render()
  let room=null
  try{
-  const candidates=role==='host'?[net.sig,...sigOrder.filter(s=>s!==net.sig)]:[net.sig]
-  let lastErr=null,mod=null,usedSig=net.sig
-  for(const sig of candidates){
+  if(net.sig==='tabs')room=tabRoom(code,role)
+  else{
+   const mod=await loadTrystero(net.sig)
    if(reqId!==net._reqId)return
-   net.loadingMsg=`${sigLabels[sig]||sig} 신호 채널 연결 중...`;render()
-   try{
-    mod=await loadTrystero(sig)
-    usedSig=sig;break
-   }catch(e){lastErr=e}
+   room=mod.joinRoom({appId:'forest-rush-46',password:'forest-'+code},'fr46-'+code)
   }
-  if(reqId!==net._reqId)return
-  if(!mod)throw lastErr||new Error('사용 가능한 신호 채널이 없어요.')
-  net.sig=usedSig
-  room=mod.joinRoom({appId:'forest-rush-451-p2p'},'fr451-'+code)
-  const [sHello,gHello]=room.makeAction('hello')
-  const [sLobby,gLobby]=room.makeAction('lobby')
-  const [sSync,gSync]=room.makeAction('sync')
-  const [sCmd,gCmd]=room.makeAction('cmd')
-  const [sTick,gTick]=room.makeAction('tick')
-  net.room=room;net.tx={hello:sHello,lobby:sLobby,sync:sSync,cmd:sCmd,tick:sTick}
-  net.active=true;net.role=role;net.code=code;net.loading=false;net.loadingMsg=''
-  if(role==='host'){
-   me=0;net.seat=0
-   net.members=[{cid:net.cid,peerId:'HOST',name:nick,seat:0,online:true}]
+  const tx={},rx={}
+  for(const k of ['hello','lobby','cmd','sync']){
+   const pair=room.makeAction(k)
+   if(!Array.isArray(pair)||typeof pair[0]!=='function'||typeof pair[1]!=='function')throw Error('Unsupported channel')
+   tx[k]=pair[0];rx[k]=pair[1]
   }
+  Object.assign(net,{room,tx,active:true,role,code,loading:false,loadingMsg:'',cid:roomSecret(code)})
+  const current=()=>net.room===room&&net._reqId===reqId
+  const host=role==='host'
+  if(host){
+   net.epoch=token();net.joined=true
+   net.members=[{peerId:'HOST',name:nick,seat:0,online:true,seq:0}]
+  }else{net.inputCode=code;searchTimeout()}
+  const greet=pid=>safeSend(tx.hello,{role:'host',code,epoch:net.epoch},pid)
   room.onPeerJoin(pid=>{
+   if(!current())return
    net.peers.add(pid)
-   if(net.role==='host')safeSend(net.tx.hello,{role:'host',code:net.code},pid)
-   else safeSend(net.tx.hello,{role:'guest',cid:net.cid,name:net.nick},pid)
-   render()
+   if(host)greet(pid)
+   else safeSend(tx.hello,{role:'find',code},pid)
   })
   room.onPeerLeave(pid=>{
+   if(!current())return
    net.peers.delete(pid)
-   if(net.role==='host'){
-    const idx=net.members.findIndex(m=>m.peerId===pid)
-    if(idx>0){
-     if(!g){
-      net.members.splice(idx,1)
-      net.members.forEach((m,i)=>m.seat=i)
-      hostBroadcastLobby()
-     }else{
-      const m=net.members[idx];m.online=false;m.peerId=null
-      if(g.p[m.seat])g.p[m.seat].offline=true
-      hostSync()
-     }
-    }
-   }else if(pid===net.hostPeer){
-    net.hostPeer=null;net.notice='방장과 연결이 끊어졌어요. 재연결 대기 중...'
-   }
-   render()
-  })
-  gHello((data,pid)=>{
-   if(net.role==='host'&&data?.role==='guest'){
-    if(data.cid===net.cid||net.members.some(m=>m.cid===data.cid&&m.online&&m.peerId&&m.peerId!==pid)){
-     safeSend(net.tx.hello,{role:'host',dupCid:true},pid);return
-    }
-    let m=net.members.find(x=>x.cid===data.cid)
-    if(m){
-     m.peerId=pid;m.online=true
-     if(g&&g.p[m.seat])g.p[m.seat].offline=false
-     hostBroadcastLobby();if(g)hostSync();render();return
-    }
-    if(g){safeSend(net.tx.lobby,{err:'이미 경기가 진행 중인 방이에요.'},pid);return}
-    if(net.members.length>=8){safeSend(net.tx.lobby,{err:'방 정원(8명)이 가득 찼어요.'},pid);return}
-    let base=(data.name||'러너').replace(/[<>&"']/g,'').trim().slice(0,8)||'러너',nm=base,n=2
-    while(net.members.some(x=>x.name===nm))nm=base.slice(0,7)+(n++)
-    net.members.push({cid:data.cid,peerId:pid,name:nm,seat:net.members.length,online:true})
-    if(count<net.members.length)count=net.members.length
-    hostBroadcastLobby();render()
-   }else if(net.role==='guest'&&data?.role==='host'){
-    net.hostPeer=pid
-    if(data.dupCid){
-     net.cid='c_'+Math.random().toString(36).slice(2,10)
-     try{sessionStorage.setItem('fr_cid',net.cid)}catch{}
-    }
-    safeSend(net.tx.hello,{role:'guest',cid:net.cid,name:net.nick},pid)
+   if(host){
+    const m=net.members.find(m=>m.peerId===pid)
+    if(!m)return
+    m.online=false;m.peerId=null
+    if(!g){compactSeats();hostBroadcastLobby()}
+    else{g.p[m.seat].offline=true;delete net.readyNext[m.seat];hostSync()}
     render()
-   }
+   }else if(pid===net.hostPeer)disconnected()
   })
-  gLobby((data,pid)=>{
-   if(net.role!=='guest')return
-   net.hostPeer=pid
-   if(data?.err){net.err=data.err;render();return}
-   net.err='';count=data.count||count;net.members=data.members||[]
-   const mine=net.members.find(m=>m.cid===net.cid)
-   if(mine){net.seat=mine.seat;me=mine.seat}
-   if(data.resetLobby){g=null;modal='';paused=false;waiting=false}
+  rx.hello((data,pid)=>{
+   if(!current()||!data||data.code!==code)return
+   if(host){
+    if(data.role==='find'){greet(pid);return}
+    if(data.role!=='guest'||data.epoch!==net.epoch||typeof data.key!=='string'||!/^[a-f0-9]{32}$/.test(data.key))return
+    if(net.members.some(m=>m.peerId===pid))return
+    const reject=reason=>safeSend(tx.hello,{role:'denied',reason,code},pid)
+    let m=net.members.find(x=>x.secret===data.key)
+    if(m){
+     if(m.retired)return reject('bot')
+     if(m.online)return reject(g?'busy':'duplicate')
+     m.peerId=pid;m.online=true;m.seq=0
+     if(g)g.p[m.seat].offline=false
+    }else{
+     if(g)return reject('playing')
+     if(net.members.length>=8)return reject('full')
+     let base=cleanName(data.name)||'러너',name=base,j=2
+     while(net.members.some(x=>x.name===name))name=Array.from(base).slice(0,7).join('')+j++
+     net.members.push({secret:data.key,peerId:pid,name,seat:net.members.length,online:true,seq:0})
+     count=Math.max(count,net.members.length)
+    }
+    if(g)hostSync();else hostBroadcastLobby()
+    render()
+   }else if(data.role==='host'&&!net.hostPeer&&typeof data.epoch==='string'&&/^[a-f0-9]{32}$/.test(data.epoch)){
+    net.hostPeer=pid;net.epoch=data.epoch;net.rev=0;net.seq=0
+    safeSend(tx.hello,{role:'guest',key:net.cid,name:nick,epoch:net.epoch,code},pid)
+   }else if(pid===net.hostPeer&&data.role==='denied'){
+    if(data.reason==='duplicate'&&!net.joined){
+     net.cid=token();try{sessionStorage.setItem('fr46:'+code,net.cid)}catch{}
+     safeSend(tx.hello,{role:'guest',key:net.cid,name:nick,epoch:net.epoch,code},pid)
+    }else failRoom(({busy:'이전 연결이 아직 남아 있어요. 잠시 후 같은 코드로 다시 참가해 주세요.',full:'방이 가득 찼어요.',bot:'이 자리는 컴퓨터가 이어받았어요.',playing:'이미 경기가 시작된 방이에요.'})[data.reason]||'입장할 수 없어요.')
+   }else if(pid===net.hostPeer&&data.role==='closed')failRoom('방장이 방을 닫았어요.')
+  })
+  rx.lobby((d,pid)=>{
+   if(!current()||!validEnvelope(d,pid)||!Array.isArray(d.members)||d.members.length>8||!d.members[d.seat]||!Number.isInteger(d.count)||d.count<3||d.count>8)return
+   if(g&&!d.resetLobby)return
+   clearTimeout(net.searchTimer);clearPending()
+   net.rev=d.rev;net.joined=true;net.notice='';count=d.count;net.seat=me=d.seat
+   net.members=d.members.map((m,seat)=>({name:cleanName(m.name),seat,online:true}))
+   if(d.resetLobby){g=null;tour=-1;modal='';paused=false;waiting=false;net.gameId='';net.readyNext={}}
    render()
   })
-  gSync(data=>{
-   if(net.role!=='guest'||!data?.g)return
-   const prevR=g?.r,prevSt=myStage(),prevTurn=g?.turns?.[0]
-   const pSel=g?.sel??-1,pRisk=g?.risk??false,pTile=g?.tile??null,pKind=g?.kind??'jump',pDy=g?.dy??1
-   net.seat=data.seat;me=data.seat;net.readyNext=data.readyMap||{}
-   if(data.notice)flashToast(data.notice);else net.notice=''
-   speed=data.speed||speed;paused=!!data.paused
-   const ng=data.g;ng.deck=(g&&prevR===ng.r)?g.deck:[];ng.frames=[];ng.tricks=[]
-   g=ng
-   const nowSt=myStage(),nowTurn=g.turns?.[0]
-   if(prevR===g.r&&prevSt===nowSt&&(nowSt!=='pick'||prevTurn===nowTurn)){
-    g.sel=pSel;g.risk=pRisk;g.kind=pKind;g.dy=pDy
-    g.tile=(pTile&&vacant(pTile.x,pTile.y))?pTile:null
-   }else{g.sel=-1;g.risk=false;g.tile=null;g.kind='jump';g.dy=1}
-   if(g.stage==='final'&&g.p[me]){record=Math.max(record,g.p[me].cash);save()}
-   render()
-  })
-  gCmd((data,pid)=>{
-   if(net.role!=='host'||!g)return
-   const m=net.members.find(x=>x.cid===data?.cid)
-   if(!m)return
-   m.peerId=pid;m.online=true
-   const s=m.seat,pl=g.p[s]
-   if(!pl||!pl.human)return
-   pl.offline=false
-   let warn=''
-   if(data.type==='pick'&&g.stage==='pick'&&g.turns[0]===s&&g.pool[data.id]>0){
-    pick(data.id,!!data.risk);bots()
-   }else if(data.type==='double'&&g.stage==='prep'&&pl.step==='double'&&pl.tix[data.idx]){
-    pl.tix[data.idx].mul=2;pl.step=canPlace(s)?'place':'card'
-   }else if(data.type==='padLater'&&g.stage==='prep'&&pl.step==='place'&&g.r<3){
-    pl.step='card'
-   }else if(data.type==='padPut'&&g.stage==='prep'&&pl.step==='place'){
-    if(putPad(s,data.kind,data.x,data.y,data.dy))pl.step='card'
-    else warn='다른 친구가 먼저 그 칸에 장치를 놓았어요!'
-   }else if(data.type==='card'&&g.stage==='prep'&&pl.step==='card'&&pl.hand[data.idx]){
-    pl.pickedCard=pl.hand.splice(data.idx,1)[0];pl.step='ready';checkAllReady()
-   }else if(data.type==='readyNext'&&g.stage==='result'){
-    net.readyNext[s]=!net.readyNext[s]
-   }
-   hostSync(s,warn);render()
-  })
-  gTick(data=>{
-   if(net.role!=='guest'||!g||data?.r!==g.r)return
-   if(data.speed)speed=data.speed
-   paused=!!data.paused
-   if(g.stage==='shuffle'&&(data.drawn?.length||data.waiting))g.stage='run'
-   if(data.waiting){
-    waiting=true;g.alert=data.alert||g.alert
-    try{navigator.vibrate?.([45,110,50,350,45,110,50])}catch{}
-    render();return
-   }
-   waiting=false
-   const list=data.drawn||[]
-   g.applied=g.applied||0
-   while(g.applied<list.length-(data.skip?0:1)&&g.stage==='run'){
-    const entry=list[g.applied++]
-    if(entry!==null)g.deck[g.idx]=entry
-    step()
-   }
-   if(!data.skip&&g.applied===list.length-1&&g.stage==='run'){
-    const entry=list[g.applied++]
-    if(entry!==null)g.deck[g.idx]=entry
-    advance();return
-   }
-   render()
+  rx.cmd((d,pid)=>{if(current())hostCommand(d,pid)})
+  rx.sync((d,pid)=>{
+   if(!current()||pid!==net.hostPeer||host)return
+   // The game templates only accept plain text from remote peers.
+   try{
+    const plain=JSON.stringify(d)
+    if(!plain||plain.length>64000||/[<>&]/.test(plain)||plain.includes('\\"'))return
+    guestSync(d,pid)
+   }catch{failRoom('경기 정보를 읽지 못했어요. 같은 버전으로 다시 참가해 주세요.')}
   })
   render()
  }catch(e){
-  try{room?.leave()}catch{}
   if(reqId!==net._reqId)return
-  console.error('[Multiplayer] 방 연결 실패:',e)
-  const detail=e?.message?String(e.message).slice(0,80):''
-  net.loading=false;net.loadingMsg=''
-  net.err='방 연결에 실패했어요. '+(detail?`(${detail}) `:'')+'네트워크나 브라우저 환경을 확인하고 다시 시도해 주세요.'
-  render()
+  if(room!==net.room)try{room?.leave()}catch{}
+  failRoom('연결 준비에 실패했어요. 인터넷을 확인하거나 연결 방식을 바꿔 주세요.')
  }
 }
 
@@ -2253,8 +2136,12 @@ function beginPrep(){
  checkAllReady()
 }
 function convertToBot(idx){
- if(!g||!g.p[idx]||idx===0)return
- g.p[idx].human=false;g.p[idx].offline=false;g.p[idx].name+='(봇)'
+ const m=net.members[idx]
+ if(!g||!idx||!m||!g.p[idx]?.human)return
+ if(m.peerId)safeSend(net.tx.hello,{role:'denied',reason:'bot',code:net.code},m.peerId)
+ m.retired=true;m.online=false;m.peerId=null
+ delete net.readyNext[idx]
+ g.p[idx].human=false;g.p[idx].offline=false
  if(g.stage==='pick')bots()
  else if(g.stage==='prep'&&g.p[idx].step!=='ready'){finishBotPrep(idx);checkAllReady()}
  hostSync();render()
@@ -2262,16 +2149,15 @@ function convertToBot(idx){
 function hostAdvance(){
  if(!net.active){advance();return}
  if(net.role!=='host'||g.stage!=='run')return
- const entry=g.idx===18?null:g.deck[g.idx]
- g.drawn.push(entry);g.applied=g.drawn.length
  advance()
- safeSend(net.tx.tick,{r:g.r,drawn:g.drawn,speed,paused})
- if(g.stage==='finish')hostSync()
+ hostSync(-1,'',true)
 }
-
-/* Override Core Engine & Views for Multi-Seat (`me`) */
-start=function(n){
- me=0
+function canContinue(){
+ return !net.active||g.r===3||g.p.every((a,i)=>!i||!a.human||net.readyNext[i])
+}
+function start(n){
+ me=0;waiting=false
+ if(net.active){compactSeats();net.gameId=token()}
  const bag=shuffle([...ids.flatMap(i=>[1,2,2,3,3,4,'u','d',-2,'x','x'].map(k=>[i,k])),...ids.map(()=>[4,'g'])])
  const humans=net.active?net.members.filter(m=>m.online):[{name:'나',cid:'local'}]
  if(net.active)humans.forEach((m,i)=>m.seat=i)
@@ -2282,20 +2168,20 @@ start=function(n){
   return {name:h?h.name:(avail.shift()||'봇'+(i+1)),human:!!h,offline:false,step:'pick',pickedCard:null,placedRound:null,deploy:1+Math.floor(Math.random()*3),rounds:[],cash:startingHearts,hand:bag.splice(0,3)}
  })}
  net.readyNext={};round()
- if(net.active){hostBroadcastLobby();hostSync()}
+ if(net.active)hostSync()
 }
-round=function(){
+function round(){
  const {n,p,bag}=g,r=++g.r,q=p.map((_,i)=>(i+r-1)%n),lanes=shuffle(ids.slice()),seq=shuffle(ids.slice())
  Object.assign(g,{stage:'pick',turns:q.concat(q.slice().reverse()),pool:[1,1,1,1],sel:-1,risk:false,
  public:shuffle([...ids.map(i=>[i,2]),...bag.splice(0,14-n)]),deck:[],u:ids.map(i=>({x:1,y:lanes[i],t:lanes[i]})),
- startLanes:lanes.slice(),clock:4,cut:0,out:[],lap:1,idx:0,win:-1,log:[],card:null,last:null,alert:'',title:'',msg:'',hit:-1,cues:[],drawn:[],applied:0})
+ startLanes:lanes.slice(),clock:4,cut:0,out:[],lap:1,idx:0,win:-1,log:[],card:null,last:null,alert:'',title:'',msg:'',hit:-1,cues:[],frames:[],drawn:[],applied:0})
  for(let j=4;j<2*n+3;j++)g.pool[seq[j%4]]++
  g.seats=ids.map(()=>[]);g.capacity=g.pool.slice()
  planCourse(r)
  p.forEach(a=>{a.tix=[];a.delta=0;a.step='pick';a.pickedCard=null})
  net.readyNext={};bots()
 }
-bots=function(){
+function bots(){
  while(g.turns.length&&!g.p[g.turns[0]].human){
   let a=g.p[g.turns[0]],v=ids.map(i=>g.public.reduce((s,c)=>s+value(c,i),0)*.52+
   Math.max(...a.hand.map(c=>value(c,i)))+Math.random()*4-(a.tix.some(t=>t.id===i)?4:0))
@@ -2304,64 +2190,77 @@ bots=function(){
  }
  if(!g.turns.length)beginPrep()
 }
-save=function(){
+function save(){
+ // Only an active solo game owns its save slot. A second tab may have newer progress.
+ if(net.active||net.inLobby||net.loading)return
  if(!net.active&&g)saved=g.stage==='final'?null:g
- try{localStorage.setItem(key,JSON.stringify({count,saved,speed,drama,record,seen}))}catch{}
+ try{
+  const other=JSON.parse(localStorage.getItem(key))
+  if(other){
+   if(!g)saved=other.saved
+   record=Math.max(record,other.record||0);seen=seen||other.seen
+  }
+  localStorage.setItem(key,JSON.stringify({count,speed,drama,saved,record,seen}))
+ }catch{}
 }
 
 function lobbyView(){
- const waitingRoom=net.active
- const inviteUrl=(()=>{try{const u=new URL(location.href);u.searchParams.set('room',net.code);u.searchParams.set('sig',net.sig);return u.href}catch{return net.code}})()
- const humans=net.members.length
- const total=Math.max(3,Math.max(count,humans))
- return `<main class="split home"><div class="hero">${poster()}<header><div class="chip">P2P 멀티플레이</div><i></i>${icons()}</header></div>
- <section class="panel center">
- ${net.toast?`<div class="toastBar">${net.toast}</div>`:''}
- ${net.err?`<div class="errBar">${net.err}</div>`:''}
- ${!waitingRoom?`<div><h1>온라인 대기실</h1><p>중앙 서버 없이 방장 브라우저로 직접 연결해요.</p></div>
- <div class="lobbyBox">
-  <label><small>내 닉네임</small><input id="nickIn" class="lobbyInput" maxlength="8" placeholder="닉네임 (최대 8자)" value="${net.nick.replace(/"/g,'&quot;')}"></label>
-  ${btn('createRoom',icon('play')+(net.loading?(net.loadingMsg||'연결 준비 중...'):'방 만들기 (방장)'),'cta',net.loading?'disabled':'')}
-  ${net.loading?btn('cancelConnect','연결 취소','link'):''}
-  <div class="joinRow"><input id="codeIn" class="lobbyInput codeInput" maxlength="6" placeholder="방 코드" value="${net.inputCode.replace(/"/g,'&quot;')}">${btn('joinRoom','참가','cta',net.loading?'disabled':'')}</div>
-  <div class="row"><small>신호 채널: <b>${sigLabels[net.sig]||net.sig.toUpperCase()}</b></small><i></i>${btn('toggleSig','채널 변경','link',net.loading?'disabled':'')}</div>
- </div>
- ${btn('closeOnline','혼자 놀기로 돌아가기','soft')}`:
- `<div class="roomBadge"><div><small>방 코드 (${net.sig.toUpperCase()})</small><strong>${net.code}</strong></div><div class="row">${btn('copyCode','코드 복사','soft')}${btn('copyLink','링크 복사','soft')}</div></div>
- <div class="count row">${icon('people',21)}<div>총 참가 인원<small>사람 ${humans}명 + 컴퓨터 봇 ${Math.max(0,total-humans)}명</small></div><i></i>
- ${net.role==='host'?`${btn('minus','−','icon',total<=Math.max(3,humans)?'disabled':'')}<b>${total}명</b>${btn('plus','+','icon',total>=8?'disabled':'')}`:`<b>${total}명</b>`}</div>
- <div class="lobbyBox"><small>${net.role==='host'?'접속한 친구들':'대기실 참가자'} ${net.role==='guest'?(net.hostPeer?'· 🟢 방장 연결됨':'· 🟡 방장 찾는 중...'):''}</small>
- <div class="memberList">${Array.from({length:total},(_,i)=>{
-  const m=net.members[i]
-  return m?`<div class="memberItem">${i===0?'👑':'🟢'} <b>${m.name}</b>${m.cid===net.cid?' <small>(나)</small>':''}<em class="okTag">${i===0?'방장':'참가자'}</em></div>`
-  :`<div class="memberItem">🤖 <span>컴퓨터 친구 ${i+1-humans}</span><em class="botTag">AI 봇</em></div>`
- }).join('')}</div></div>
- ${net.role==='host'?btn('hostStart',icon('play')+'이 멤버로 레이스 시작!','cta'):`<div class="hint center">방장이 경기를 시작하면 자동으로 출발해요!</div>`}
- ${btn('leaveRoom','방 나가기','link')}`}
- </section></main>`
+ const host=net.role==='host',humans=net.members.length,total=Math.max(3,count,humans)
+ const online=net.sig!=='tabs',web=location.protocol==='https:'&&location.hostname!=='appassets.androidplatform.net'
+ const top=`<header>${btn(net.active?'leaveRoom':'closeOnline',icon('back'),'icon','aria-label="나가기"')}<b>${net.active?'친구 대기실':'친구와 함께'}</b><i></i>${btn('help','?','icon','aria-label="도움말"')}</header>`
+ let body=''
+ if(!net.active){
+  body=`<section class="loungeBody"><div class="loungeArt">${panorama(3)}<div>${av(0,true)}${av(1,true)}${av(2,true)}${av(3,true)}</div></div>
+  <div class="modeSwitch">${btn('onlineMode','온라인','',`aria-pressed="${online}"`)}${btn('tabMode','같은 브라우저','',`aria-pressed="${!online}"`)}</div>
+  <p>${online?'친구와 같은 버전을 열고 방 코드를 나눠요.':'같은 브라우저의 두 탭에서 이 파일을 열어 보세요. 인터넷 없이도 함께 달릴 수 있어요.'}</p>
+  <div class="lobbyBox">
+  <label><small>내 별명</small><input id="nickIn" class="lobbyInput" maxlength="8" autocomplete="off" placeholder="최대 8자" value="${cleanName(net.nick)}"></label>
+  ${net.err?`<div class="errBar" role="alert">${net.err}</div>`:''}
+  ${net.loading?`<div class="joinStatus">연결을 준비하고 있어요…</div>${btn('cancelConnect','연결 취소','soft')}`:`
+  ${btn('createRoom',icon('people',20)+'방 만들기','cta')}
+  <div class="orLine">또는 코드로 참가</div>
+  <div class="joinRow"><input id="codeIn" aria-label="방 코드" class="lobbyInput codeInput" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="방 코드 6자리" value="${net.inputCode}">${btn('joinRoom','참가','soft')}</div>`}
+  </div>
+  ${online&&!net.loading?`<div class="row"><small>연결 방식 · ${sigLabels[net.sig]}</small><i></i>${btn('toggleSig','변경','link')}</div>`:''}
+  <small>${online?'온라인 모드는 외부 연결 서비스를 이용해요. 코드는 함께 놀 친구에게만 알려 주세요.':'다른 기기와 연결할 때는 온라인을 선택하세요.'}</small></section>`
+ }else if(!host&&!net.joined){
+  body=`<section class="loungeBody connecting">${av(2,true)}<h2>${net.notice||'방장을 찾고 있어요'}</h2><strong>${net.code}</strong><p>${online?'친구가 이 방을 열어 두었는지 확인해 주세요.':'방장이 같은 브라우저의 다른 탭에 있어야 해요.'}</p>${btn('retry','다시 연결','soft')}${btn('cancelConnect','코드 다시 입력','link')}</section>`
+ }else{
+  body=`<section class="loungeBody"><div class="invite"><div><small>${online?'온라인':'같은 브라우저'} · 방 코드</small><strong>${net.code}</strong></div>
+  <div>${btn('copyCode','코드 복사','soft')}${web&&online?btn('copyLink','링크 복사','link'):''}</div></div>
+  <div class="count row"><div>함께 달릴 인원<small>친구 ${humans}명 · 컴퓨터 ${total-humans}명</small></div><i></i>
+  ${host?`${btn('minus','−','icon','aria-label="참가 인원 줄이기" '+(total<=Math.max(3,humans)?'disabled':''))}<b>${total}</b>${btn('plus','+','icon','aria-label="참가 인원 늘리기" '+(total>=8?'disabled':''))}`:`<b>${total}명</b>`}</div>
+  <div class="members">${Array.from({length:total},(_,i)=>{
+   const m=net.members[i]
+   return `<div class="memberItem ${m?'':'autoSeat'} ${i===me?'mine':''}">${m?av(i%4,false,true):icon('people',22)}<b>${m?m.name:'컴퓨터 '+(i+1-humans)}${i===me?' · 나':''}</b><em class="${m?'okTag':'botTag'}">${!i?'방장':m?'접속 중':'자동'}</em></div>`
+  }).join('')}</div>
+  <small>${host?'빈자리는 컴퓨터가 채워요. 시작 후에는 새 친구가 들어올 수 없어요.':'방장이 시작하면 함께 출발해요.'}</small>
+  ${host?btn('hostStart',icon('play')+'레이스 시작','cta'):''}
+  ${btn('leaveRoom',host?'방 닫기':'방 나가기','link')}</section>`
+ }
+ return `<main class="lounge">${top}${body}</main>`
 }
-
 const origHome=home
 home=function(){
  if(net.inLobby)return lobbyView()
- return origHome().replace('</section></main>',`${btn('openOnline',icon('people',18)+'친구와 온라인 멀티 (P2P)','soft')}</section></main>`)
+ return origHome().replace(/<div class="row center">/,btn('openOnline',icon('people',20)+'친구와 함께','soft playOnline')+'<div class="row center">').replace('레이스 시작','혼자 시작')
 }
-tickets=function(){return `<div class="row tickets"><b>내 응원</b>${g.p[me].tix.map(ticket).join('')}<i></i>${btn('scores',icon('trophy',17)+'순위','link')}</div>`}
-seatHelp=function(){
+function tickets(){return `<div class="row tickets"><b>내 응원</b>${g.p[me].tix.map(ticket).join('')}<i></i>${btn('scores',icon('trophy',17)+'순위','link')}</div>`}
+function seatHelp(){
  const closed=ids.filter(i=>g.pool[i]===0)
  let message='응원할 친구를 고르면 빈자리가 하나 줄어요.'
  if(closed.length)message=closed.map(i=>names[i]).join('·')+' 응원석은 꽉 찼어요. 빈자리를 골라요!'
  else if(g.p[me].tix.length)message='빈자리가 있으면 같은 친구를 또 골라도 돼요.'
  return `<div class="seatHint" role="status">${chair(false)}<span>${message}</span></div>`
 }
-fullInfo=function(id){
+function fullInfo(id){
  const who=g.seats[id],capacity=g.capacity[id]
  return [`${names[id]} 응원석이 꽉 찼어요!`,
  `<div class="seatInfo" ${col(id)}>${av(id)}<h3>${capacity}자리 모두 주인이 있어요</h3><div class="seatGrid">${who.map(k=>`<div>${chair(true,k===me?'#fba4a6':'#bcafea')}<b>${k===me?(net.active?g.p[k].name+'(나)':'나'):g.p[k].name}</b></div>`).join('')}</div></div>
  <p>${who.includes(me)?'내가 고른 자리도 하나 있어요.':'다른 친구들이 먼저 자리를 다 골랐어요.'} 빈자리가 있는 다른 친구를 응원해 주세요.</p>
  ${btn('close','다른 응원석 보기','cta')}`]
 }
-pre=function(){
+function pre(){
  const p=g.p[me],stage=myStage(),isCard=stage==='card',sel=g.sel
  const lanes=ids.slice().sort((a,b)=>g.startLanes[a]-g.startLanes[b])
  let options='',cta=''
@@ -2402,7 +2301,7 @@ pre=function(){
  ${handCards(p.hand,isCard?sel:-1)}</section>
  <section class="panel pick">${net.toast?`<div class="toastBar">${net.toast}</div>`:net.notice?`<div class="errBar">${net.notice}</div>`:''}${options}${cta}</section></div>`
 }
-unseen=function(){
+function unseen(){
  const mc=myPickedCard(),pool=mc?[...g.public,mc]:[...g.public]
  for(const [c] of g.log){
   if(!c)break
@@ -2413,14 +2312,14 @@ unseen=function(){
  ${pool.length?'<div class="public">'+publicRows(pool,ids.slice().sort((a,b)=>g.startLanes[a]-g.startLanes[b]))+'</div>':'<p>아는 카드는 모두 나왔어요.</p>'}
  <p>처음에 뺀 3장과 다른 친구의 비밀 카드는 알 수 없어요.</p></details>`
 }
-eventLog=function(){
+function eventLog(){
  let no=0,lap=1,mc=myPickedCard()
  return ['달리기 기록',`<p>남은 카드 ${18-g.idx}장${mc?` · 내 카드　${names[mc[0]]} ${short(mc[1])}`:''}</p>${g.idx===18?'<p>이번 묶음을 다 썼어요.</p>':unseen()}<h3>카드가 나온 순서</h3>${g.log.length?'':'<p>아직 뒤집은 카드가 없어요.</p>'}`+g.log.slice().reverse().map(([c,msg])=>{
   if(!c){no=0;return `<div class="row event">${icon('shuffle')}${++lap}번째 묶음 · ${msg}</div>`}
   return `<div class="row event"><small>${++no}</small>${av(c[0],false,true)}<div>${names[c[0]]} · ${short(c[1])}<small>${msg}</small></div></div>`
  }).join('')+btn('deck','처음 공개 카드 보기','soft')]
 }
-scoreTable=function(){
+function scoreTable(){
  const sorted=g.p.slice().sort((a,b)=>b.cash-a.cash)
  return `<table class="totals"><thead><tr><th>순위</th><th>이름</th>${[1,2,3].map(r=>`<th class="${g.r===r?'thisRound':''}">${r}경기</th>`).join('')}<th>합계</th></tr></thead>
  <tbody>${sorted.map(p=>`<tr class="${p===g.p[me]?'mine':''}"><td>${sorted.findIndex(x=>x.cash===p.cash)+1}등</td><th scope="row">${p.name}${net.active&&p===g.p[me]?'(나)':''}${net.active&&!p.human?' 🤖':''}</th>${[0,1,2].map(j=>{
@@ -2428,21 +2327,21 @@ scoreTable=function(){
   return `<td class="${g.r===j+1?'thisRound ':''}${v>0?'plus':v<0?'minus':''}">${v==null?'·':deltaText(v)}</td>`
  }).join('')}<td>${mood(p.cash)}</td></tr>`).join('')}</tbody></table>`
 }
-result=function(){
+function result(){
  const p=g.p[me],rdyCount=Object.values(net.readyNext).filter(Boolean).length
  const guestTotal=net.active?g.p.filter((a,i)=>i>0&&a.human).length:0
  return `<section class="recap"><div class="raceTop"><div class="row podium">${av(g.win,true)}<div><small>${g.r}번째 달리기</small><h1>${names[g.win]} 1등!</h1></div><i></i>${btn('log',icon('cards',16)+'기록','chip')}</div>${ranks()}
  <div class="myPicks"><div class="row"><b>내 응원</b><i></i>${changeHearts(p.delta)}</div>
  ${p.tix.map(t=>`<div class="row">${ticket(t)}<small>${order().indexOf(t.id)+1}등</small><i></i>${changeHearts(pay(t))}</div>`).join('')}</div></div>
  <div class="sheet"><div class="row"><h2>모두의 점수표</h2><i></i><small>${net.active&&guestTotal?`참가자 준비 ${rdyCount}/${guestTotal}`:`시작 하트 ${startingHearts}개`}</small></div>${scoreTable()}
- ${!net.active||net.role==='host'?btn('next',g.r===3?'최종 결과 보기':'다음 레이스 준비','cta')
- :btn('guestReady',net.readyNext[me]?'✓ 준비 완료! 방장을 기다려요':'다음 레이스 준비 완료!',net.readyNext[me]?'soft':'cta')}</div></section>`
+ ${!net.active||net.role==='host'?btn('next',g.r===3?'최종 결과 보기':canContinue()?'다음 레이스 준비':`친구 준비 중 · ${rdyCount}/${guestTotal}`,'cta',canContinue()?'':'disabled')
+ :g.r===3?'<div class="hint center">방장이 최종 결과를 열면 함께 볼 수 있어요.</div>':btn('guestReady',net.readyNext[me]?'준비 완료 · 취소하기':'다음 레이스 준비 완료',net.readyNext[me]?'soft':'cta')}</div></section>`
 }
-scores=function(){
+function scores(){
  const a=g.p.slice().sort((x,y)=>y.cash-x.cash)
  return a.map(p=>`<div class="row score ${p===g.p[me]?'me':''}"><b>${a.findIndex(q=>q.cash===p.cash)+1}등</b>${p.name}${net.active&&!p.human?' 🤖':''}<div>${p.tix.map(ticket).join(' ')}</div><i></i>${mood(p.cash)}</div>`).join('')
 }
-deviceList=function(){
+function deviceList(){
  const rows=g.pads.slice().sort((a,b)=>a.owner-b.owner).map(p=>{
   const where=(p.y+1)+'번 길 · '+(p.x-1)+'칸'
   return '<div class="'+(p.owner===me?'ownDevice':'')+'">'+padArt(p)+'<b>'+g.p[p.owner].name+'</b> '+where+(p.used?' · 작동 완료':p.x<g.cut?' · 코스 밖':'')+'</div>'
@@ -2451,10 +2350,10 @@ deviceList=function(){
  if(canPlace(me))rows.unshift('<div class="ownDevice">내 장치 1개 남음</div>')
  return rows.join('')
 }
-racer=function(i,m){
+function racer(i,m){
  return `<div class="unit ${m.down?'down':''} ${g.win===i?'winner':''}" id="u${i}" style="--offset:-${i*.37}s;left:${100*(m.x+.5)/11}%;top:${25*(m.y+.5)}%">${athlete(i)}${m.down?'<b>×</b>':g.p[me].tix.some(t=>t.id===i)?`<b>${heart(15)}</b>`:''}</div>`
 }
-runPanel=function(){
+function runPanel(){
  const c=g.last,won=g.stage==='finish'
  const title=won?names[g.win]+' 우승!':c?names[c[0]]+' · '+short(c[1]):g.log.length?'다시 섞기':'준비, 출발!'
  const msg=won?g.title:waiting?g.alert:g.title&&!g.tricks.length?g.title:g.msg
@@ -2465,7 +2364,7 @@ runPanel=function(){
  ${net.active&&net.role==='guest'?guestCtrl:won?btn('settle','모두의 점수 보기','cta'):`<div class="controls">${btn('pause',icon(paused?'play':'pause',15)+(paused?'계속':'일시정지'),'soft')}${btn('speed',icon('double',15)+speed+'배속','soft')}${btn(paused?'step':'skip',paused?'한 장 보기':'결과 보기','soft')}</div>`}
  </section>`
 }
-stadium=function(placing){
+function stadium(placing){
  const course=courses[g.course]
  return `<main class="game stadium ${placing?'workMode':'racing'}">
  <header><span class="match">${g.r} / 3</span>${btn('map',icon('flag',16)+course.name,'courseBtn')}${net.active?`<span class="netChip">🟢 ${net.code}</span>`:''}<i></i>
@@ -2475,7 +2374,7 @@ stadium=function(placing){
  <div class="underTrack">${tickets()}${placing?'':ranks()}</div>
  ${placing?workshop():runPanel()}</main>`
 }
-game=function(){
+function game(){
  const st=myStage(),rank=g.p.filter(a=>a.cash>g.p[me].cash).length+1,mc=myPickedCard()
  if(['run','finish','place'].includes(st))return stadium(st==='place')
  return `<main class="game"><header>${['pick','double','card','ready'].includes(st)?mapButton():brand}<span class="round">${['첫 번째','두 번째','마지막'][g.r-1]}</span>${net.active?`<span class="netChip">🟢 ${net.code}</span>`:''}<i></i>${btn('scores',mood(g.p[me].cash),'chip','aria-label="내 하트와 순위"')}${icons()}</header>
@@ -2486,14 +2385,20 @@ game=function(){
 }
 const origDialogBody=dialogBody
 dialogBody=function(){
+ if(modal==='resetParty')return ['대기실로 돌아갈까요?',`<p>지금까지 모은 이번 판의 하트는 사라져요. 친구들도 함께 대기실로 돌아가요.</p>${btn('resetPartyNow','모두 대기실로','cta')}${btn('close','계속 놀기','soft')}`]
  if(modal.startsWith('detail')){
   const c=g.p[me].hand[+modal.slice(-1)]
   return [names[c[0]]+' · '+effect(c[1]),`<div class="center">${av(c[0],true)}</div><p>${desc(c)}</p><p>응원을 두 번 고른 뒤, 내 카드 중 하나를 골라 넣어요.</p>`+btn('close','알겠어요!','cta')]
  }
+ if(/^confirmBot[1-7]$/.test(modal)){
+  const i=+modal.slice(-1)
+  return ['컴퓨터가 이어받을까요?',`<p>${g.p[i].name}님의 자리를 컴퓨터가 이어받으면 이번 판에는 다시 참가할 수 없어요.</p>${btn('confirm'+i,'컴퓨터로 바꾸기','cta')}${btn('close','취소','soft')}`]
+ }
+ if(modal==='exitRoom')return [net.role==='host'?'방을 닫을까요?':'방을 나갈까요?',`<p>${net.role==='host'?'함께 놀던 친구들의 경기도 끝나요.':'같은 탭에서 코드로 다시 참가할 수 있어요. 컴퓨터가 자리를 이어받으면 다음 판부터 참가해 주세요.'}</p>${btn('exitNow','나가기','cta')}${btn('close','계속 놀기','soft')}`]
  if(modal==='menu'&&net.active){
   const humans=g?g.p.map((a,i)=>i>0&&a.human?btn('toBot'+i,`${a.name}${a.offline?'(끊김)':''} → 봇 전환`,'soft'):'').filter(Boolean).join(''):''
-  return ['온라인 설정',`<div class="row">방 코드 <b>${net.code}</b><i></i>${btn('copyLink','초대 링크 복사','soft')}</div>
-  <div class="row">두근두근 순간<i></i>${btn('drama',drama?'켜짐':'꺼짐','soft')}</div>
+  return ['친구와 함께',`<div class="row">방 코드 <b>${net.code}</b><i></i>${btn('copyCode','코드 복사','soft')}</div>
+  ${net.role==='host'?`<div class="row">두근두근 순간<i></i>${btn('drama',drama?'켜짐':'꺼짐','soft')}</div>`:''}
   ${net.role==='host'?`<div class="row">방 진행 속도<i></i>${btn('speed',speed+'배속','soft')}</div>`:''}
   ${net.role==='host'&&humans?`<small>자리를 비운 참가자를 AI 봇으로 전환</small>${humans}`:''}
   ${net.role==='host'&&g?btn('backToLobby','대기실로 돌아가기','soft'):''}
@@ -2514,19 +2419,25 @@ function scheduleTimers(){
    if(!waiting&&drama&&!reduced&&speed===1&&g.alert&&g.cues.length<2&&!g.cues.includes(g.alert)){
     waiting=true;g.cues.push(g.alert)
     try{navigator.vibrate?.([45,110,50,350,45,110,50])}catch{}
-    if(net.active)safeSend(net.tx.tick,{r:g.r,drawn:g.drawn,waiting:true,alert:g.alert,speed,paused})
+    if(net.active)hostSync()
     render()
    }else hostAdvance()
   },waiting?1100:1500/speed)
  }
 }
-render=function(){
+function render(){
  clearTimeout(clock);save()
- app.innerHTML=tour>=0?lesson():(g?game():home())+(modal?dialog():'')
+ const lost=net.role==='guest'&&!net.joined
+ const y=document.querySelector('[role=dialog] section')?.scrollTop||0
+ app.innerHTML=tour>=0?lesson():(lost?lobbyView():g?game():home())+(modal?dialog():'')
+ const pane=document.querySelector('[role=dialog] section')
+ if(pane&&render.prev===modal)pane.scrollTop=y
+ render.prev=modal
+ if(net.pending)for(const b of app.querySelectorAll('[data-a="go"],[data-a="install"],[data-a="later"],[data-a="guestReady"]')){b.disabled=true;b.textContent='보내는 중…'}
  followCards();syncField();scheduleTimers()
 }
 
-act=function(a){
+function act(a){
  if(tour>=0){
   if(a==='end')showLesson(lessons.length)
   else if(a==='forward')showLesson(tour+1)
@@ -2537,7 +2448,10 @@ act=function(a){
  if(a==='tutorial'){showLesson(0);return}
  if(a==='openOnline'){net.inLobby=true;net.err='';render();return}
  if(a==='closeOnline'){leaveRoom(false);return}
- if(a==='leaveRoom'){leaveRoom(false);return}
+ if(a==='retry'){openRoom('guest',net.code);return}
+ if(a==='onlineMode'||a==='tabMode'){if(!net.loading){net.sig=a==='tabMode'?'tabs':'nostr';net.err='';net.inputCode='';render()}return}
+ if(a==='exitNow'){leaveRoom(false);return}
+ if(a==='leaveRoom'){if(net.active&&net.joined&&((g&&g.stage!=='final')||net.role==='host'&&net.members.length>1)){modal='exitRoom';render()}else leaveRoom(false);return}
  if(a==='toggleSig'){net.sig=sigOrder[(sigOrder.indexOf(net.sig)+1)%sigOrder.length];render();return}
  if(a==='cancelConnect'){leaveRoom(true);return}
  if(a==='createRoom'){openRoom('host',makeCode());return}
@@ -2548,10 +2462,13 @@ act=function(a){
   try{const u=new URL(location.href);if(/^https?:$/.test(u.protocol)){u.searchParams.set('room',net.code);u.searchParams.set('sig',net.sig);link=u.href}}catch{}
   copyText(link,link===net.code?'방 코드를 복사했어요!':'초대 링크를 복사했어요!');return
  }
- if(a==='hostStart'&&net.role==='host'){modal='';paused=false;net.manualPause=false;start(count);render();return}
- if(a==='backToLobby'&&net.role==='host'){g=null;modal='';paused=false;hostBroadcastLobby({resetLobby:true});render();return}
- if(/^toBot[1-7]$/.test(a)&&net.role==='host'){convertToBot(+a.slice(5));return}
- waiting=false
+ if(a==='hostStart'&&net.role==='host'&&(!g||g.stage==='final')){modal='';paused=false;start(count);render();return}
+ if(a==='backToLobby'&&net.role==='host'&&g&&g.stage!=='final'){modal='resetParty';render();return}
+ if((a==='backToLobby'||a==='resetPartyNow')&&net.role==='host'){g=null;modal='';paused=false;waiting=false;compactSeats();hostBroadcastLobby({resetLobby:true});render();return}
+ if(/^toBot[1-7]$/.test(a)&&net.role==='host'){modal='confirmBot'+a.slice(-1);render();return}
+ if(/^confirm[1-7]$/.test(a)&&net.role==='host'){modal='';convertToBot(+a.slice(-1));return}
+ if(net.pending&&['install','later','go','guestReady'].includes(a))return
+ if(!net.active||net.role==='host'&&['pause','skip','step','next'].includes(a))waiting=false
  if(['map','help','helpMap','helpCards','menu','deck','log','scores','new'].includes(a))modal=a
  else if(a==='close')modal=''
  else if(a==='minus'||a==='plus'){
@@ -2561,7 +2478,7 @@ act=function(a){
  }
  else if(a==='speed'){
   speed=speed===1?2:speed===2?4:1
-  if(net.active&&net.role==='host'&&g&&g.stage==='run')safeSend(net.tx.tick,{r:g.r,drawn:g.drawn,speed,paused})
+  if(net.active&&net.role==='host')hostSync()
  }
  else if(a==='drama')drama=!drama
  else if(a==='start'&&!net.active){modal='';paused=false;start(count)}
@@ -2584,13 +2501,13 @@ act=function(a){
   if(st==='place'){
    if(a==='later'&&g.r<3){
     g.tile=null
-    if(net.role==='guest')safeSend(net.tx.cmd,{cid:net.cid,type:'padLater'})
+    if(net.role==='guest')guestCommand({type:'padLater'})
     else{g.p[0].step='card';hostSync()}
     render();return
    }
    if(a==='install'&&g.tile){
     const {x,y}=g.tile;g.tile=null
-    if(net.role==='guest')safeSend(net.tx.cmd,{cid:net.cid,type:'padPut',kind:g.kind,x,y,dy:g.dy})
+    if(net.role==='guest')guestCommand({type:'padPut',kind:g.kind,x,y,dy:g.dy})
     else if(putPad(0,g.kind,x,y,g.dy)){g.p[0].step='card';hostSync()}
     render();return
    }
@@ -2611,13 +2528,13 @@ act=function(a){
    const i=g.sel;g.sel=-1
    if(st==='pick'&&g.turns[0]===me&&g.pool[i]){
     const r=g.risk;g.risk=false
-    if(net.role==='guest')safeSend(net.tx.cmd,{cid:net.cid,type:'pick',id:i,risk:r})
+    if(net.role==='guest')guestCommand({type:'pick',id:i,risk:r})
     else{pick(i,r);bots();if(net.active)hostSync()}
    }else if(st==='double'&&g.p[me]?.tix[i]){
-    if(net.role==='guest')safeSend(net.tx.cmd,{cid:net.cid,type:'double',idx:i})
+    if(net.role==='guest')guestCommand({type:'double',idx:i})
     else{g.p[0].tix[i].mul=2;g.p[0].step=canPlace(0)?'place':'card';if(net.active)hostSync()}
    }else if(st==='card'&&g.p[me]?.hand[i]){
-    if(net.role==='guest')safeSend(net.tx.cmd,{cid:net.cid,type:'card',idx:i})
+    if(net.role==='guest')guestCommand({type:'card',idx:i})
     else{g.p[0].pickedCard=g.p[0].hand.splice(i,1)[0];g.p[0].step='ready';checkAllReady();if(net.active)hostSync()}
    }
   }
@@ -2628,8 +2545,7 @@ act=function(a){
   else if(a==='pause'&&(!net.active||net.role==='host')){
    paused=!paused
    if(net.active){
-    net.manualPause=paused
-    if(g.stage==='run')safeSend(net.tx.tick,{r:g.r,drawn:g.drawn,speed,paused})
+   if(g.stage==='run')hostSync()
    }
   }
   else if(a==='step'&&(!net.active||net.role==='host')){
@@ -2643,20 +2559,20 @@ act=function(a){
    }
    g.applied=g.drawn.length
    if(net.active){
-    safeSend(net.tx.tick,{r:g.r,drawn:g.drawn,skip:true,speed,paused})
+
     hostSync()
    }
   }
   else if(a==='settle'&&(!net.active||net.role==='host')){
    settle();if(net.active)hostSync()
   }
-  else if(a==='next'&&(!net.active||net.role==='host')){
+  else if(a==='next'&&g.stage==='result'&&canContinue()&&(!net.active||net.role==='host')){
    next()
    if(g.stage==='final')record=Math.max(record,g.p[me].cash)
    if(net.active)hostSync()
   }
   else if(a==='guestReady'&&net.role==='guest'&&g.stage==='result'){
-   safeSend(net.tx.cmd,{cid:net.cid,type:'readyNext'})
+   guestCommand({type:'readyNext',ready:!net.readyNext[me]})
   }
  }
  render()
@@ -2674,12 +2590,13 @@ app.addEventListener('input',e=>{
 app.addEventListener('keydown',e=>{
  if(e.key!=='Enter')return
  if(e.target.id==='codeIn'&&!net.loading)act('joinRoom')
- else if(e.target.id==='nickIn'&&!net.loading)act('createRoom')
+ else if(e.target.id==='nickIn'&&!net.loading)act(net.inputCode?'joinRoom':'createRoom')
 })
 const origGameBack=window.gameBack
 window.gameBack=()=>{
+ if(!modal&&net.role==='guest'&&!net.joined){act('cancelConnect');return true}
  if(origGameBack())return true
- if(net.inLobby&&!net.active){act('closeOnline');return true}
+ if(net.inLobby){act(net.active?'leaveRoom':'closeOnline');return true}
  return false
 }
 render()
